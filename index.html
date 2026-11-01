@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapider Customer Loyalty &amp; Rewards</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <link rel="stylesheet" href="/assets/themes/rapider-tailwind-theme.css">
+  <link rel="stylesheet" href="/assets/themes/crm-expenses-design.css">
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; }
+    iframe#appFrame { width: 100%; height: 100%; border: none; }
+  </style>
+</head>
+<body>
+  <iframe id="appFrame" src="pages/dashboard/dashboard.html"></iframe>
+  <script>
+    const routes = {
+  "dashboard": "pages/dashboard/dashboard.html",
+  "members": "pages/members/members.html",
+  "tiers": "pages/tiers/tiers.html",
+  "earning-rules": "pages/earning-rules/earning-rules.html",
+  "rewards": "pages/rewards/rewards.html",
+  "referrals": "pages/referrals/referrals.html",
+  "transactions": "pages/transactions/transactions.html",
+  "liability-accounting": "pages/liability-accounting/liability-accounting.html",
+  "retention-analytics": "pages/retention-analytics/retention-analytics.html",
+  "member-detail": "pages/member-detail/member-detail.html",
+  "transaction-detail": "pages/transaction-detail/transaction-detail.html",
+  "liability-detail": "pages/liability-detail/liability-detail.html"
+};
+    function handleHash() {
+      const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+      const route = hash || 'dashboard';
+      const target = routes[route] || routes['dashboard'];
+      const iframe = document.getElementById('appFrame');
+      if (iframe) iframe.src = target;
+    }
+    window.addEventListener('hashchange', handleHash);
+    window.addEventListener('load', handleHash);
+  </script>
+</body>
+</html>
