@@ -4,8 +4,8 @@
   "appName": "Rapider Customer Loyalty & Rewards",
   "repository": "",
   "version": "1.0.0",
-  "lastBuildTimestamp": "2026-11-01T11:44:22.064Z",
-  "lastCommit": "26890ca",
+  "lastBuildTimestamp": "2026-11-02T09:49:18.595Z",
+  "lastCommit": "3ee8dec",
   "summary": {
     "status": "qa_passed",
     "complianceRate": 100,
@@ -18,147 +18,147 @@
     "failedQaPasses": 0,
     "e2eSuitesCount": 0,
     "e2ePassedCount": 0,
-    "lastFullAudit": "2026-11-01T11:44:22.064Z",
+    "lastFullAudit": "2026-11-02T09:49:18.595Z",
     "lastE2ERun": null
   },
   "qaPasses": {
     "pass-01-routing": {
       "name": "pass-01-routing",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-02-swr": {
       "name": "pass-02-swr",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-03-data-models": {
       "name": "pass-03-data-models",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-04-modals": {
       "name": "pass-04-modals",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-05-drawers": {
       "name": "pass-05-drawers",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-06-responsive": {
       "name": "pass-06-responsive",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-07-themes": {
       "name": "pass-07-themes",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-08-notifications": {
       "name": "pass-08-notifications",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-09-payloads": {
       "name": "pass-09-payloads",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-10-components": {
       "name": "pass-10-components",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-11-e2e-expectations": {
       "name": "pass-11-e2e-expectations",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-12-asset-externalization": {
       "name": "pass-12-asset-externalization",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-13-manifest-sync": {
       "name": "pass-13-manifest-sync",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-14-ui-states": {
       "name": "pass-14-ui-states",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-15-security": {
       "name": "pass-15-security",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-16-accessibility": {
       "name": "pass-16-accessibility",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-17-input-formatting": {
       "name": "pass-17-input-formatting",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-18-kanban-list-views": {
       "name": "pass-18-kanban-list-views",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-19-ui-best-practices": {
       "name": "pass-19-ui-best-practices",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     },
     "pass-20-search-filters": {
       "name": "pass-20-search-filters",
       "status": "passed",
-      "lastRun": "2026-11-01T11:44:22.064Z",
+      "lastRun": "2026-11-02T09:49:18.595Z",
       "pagesCovered": 12,
       "issuesFound": 0
     }
@@ -167,410 +167,254 @@
     "pages/dashboard/dashboard.html": {
       "pageName": "Loyalty & Retention Overview",
       "route": "dashboard",
-      "fileHash": "sha256:198c0ea57193990728a8bb49e30ff0638661399e5381632e422023bad1ff4d29",
-      "lastModified": "2026-11-01T11:44:21.955Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
+      "fileHash": "sha256:e7e90c1065dab3000aa2dcf0fd05b4b6a7cac5b3fdab859ad14d3ef4507348c8",
+      "lastModified": "2026-11-02T09:49:18.458Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
       "status": "passed",
       "metrics": {
-        "buttonsTotal": 8,
-        "buttonsWithActions": 8,
+        "buttonsTotal": 6,
+        "buttonsWithActions": 6,
         "deadButtons": 0,
-        "linksTotal": 12,
-        "linksValid": 12,
+        "linksTotal": 14,
+        "linksValid": 14,
         "nativeAlerts": 0,
         "contrastCompliant": true,
-        "swrCalls": 2,
-        "modalsTotal": 1
+        "swrCalls": 0,
+        "modalsTotal": 0
       },
       "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
+      "warnings": []
     },
     "pages/members/members.html": {
       "pageName": "Loyalty Members Directory",
       "route": "members",
-      "fileHash": "sha256:9fa769ef5877896ad1dbeb15405a73974b7b14ac6dcb2a108318fbae7e710dad",
-      "lastModified": "2026-11-01T11:44:21.955Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
+      "fileHash": "sha256:5899bbff88c40f63b4b21b6f1bfd2ddfa5583dd05614c150ecb03aa654dacda1",
+      "lastModified": "2026-11-02T09:49:18.458Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
       "status": "passed",
       "metrics": {
-        "buttonsTotal": 8,
-        "buttonsWithActions": 8,
+        "buttonsTotal": 6,
+        "buttonsWithActions": 6,
         "deadButtons": 0,
-        "linksTotal": 12,
-        "linksValid": 12,
+        "linksTotal": 14,
+        "linksValid": 14,
         "nativeAlerts": 0,
         "contrastCompliant": true,
-        "swrCalls": 2,
-        "modalsTotal": 1
+        "swrCalls": 0,
+        "modalsTotal": 0
       },
       "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
+      "warnings": []
     },
     "pages/tiers/tiers.html": {
       "pageName": "VIP Tiers & Perks",
       "route": "tiers",
-      "fileHash": "sha256:9fba35480676be9e08c6f6894b199e9528133d3488b9b62132db556b4219a95a",
-      "lastModified": "2026-11-01T11:44:21.955Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
+      "fileHash": "sha256:c0b2197b94fdd64983d4f0c6f169fc45fc3a53e8dc6c89784a2cbe72c4567811",
+      "lastModified": "2026-11-02T09:49:18.458Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
       "status": "passed",
       "metrics": {
-        "buttonsTotal": 8,
-        "buttonsWithActions": 8,
+        "buttonsTotal": 6,
+        "buttonsWithActions": 6,
         "deadButtons": 0,
-        "linksTotal": 12,
-        "linksValid": 12,
+        "linksTotal": 14,
+        "linksValid": 14,
         "nativeAlerts": 0,
         "contrastCompliant": true,
-        "swrCalls": 2,
-        "modalsTotal": 1
+        "swrCalls": 0,
+        "modalsTotal": 0
       },
       "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
+      "warnings": []
     },
     "pages/earning-rules/earning-rules.html": {
       "pageName": "Earning Rules & Campaigns",
       "route": "earning-rules",
-      "fileHash": "sha256:411d2bfb95e9d5ec59796e6f817abc253f53a9b9d1132404ff4a35a20a43c249",
-      "lastModified": "2026-11-01T11:44:21.955Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
+      "fileHash": "sha256:5a2ac903bf67e4a693ecd4dc387873b7e35e2b81c02c6932052122c037694b2b",
+      "lastModified": "2026-11-02T09:49:18.458Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
       "status": "passed",
       "metrics": {
-        "buttonsTotal": 8,
-        "buttonsWithActions": 8,
-        "deadButtons": 0,
-        "linksTotal": 12,
-        "linksValid": 12,
-        "nativeAlerts": 0,
-        "contrastCompliant": true,
-        "swrCalls": 2,
-        "modalsTotal": 1
-      },
-      "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
-    },
-    "pages/rewards/rewards.html": {
-      "pageName": "Reward Offers & Checkout Slider",
-      "route": "rewards",
-      "fileHash": "sha256:beedfcce578e23877f10f49fa1ccf0cc4283612d7ced39fbf11a08b977b3b983",
-      "lastModified": "2026-11-01T11:44:21.955Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
-      "status": "passed",
-      "metrics": {
-        "buttonsTotal": 8,
-        "buttonsWithActions": 8,
-        "deadButtons": 0,
-        "linksTotal": 12,
-        "linksValid": 12,
-        "nativeAlerts": 0,
-        "contrastCompliant": true,
-        "swrCalls": 2,
-        "modalsTotal": 1
-      },
-      "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
-    },
-    "pages/referrals/referrals.html": {
-      "pageName": "Advocate Referrals & Fraud Queue",
-      "route": "referrals",
-      "fileHash": "sha256:34dd7f151adb93e3efb6219192b38213e2598f9292ddbbf949f3c8807b74ca6c",
-      "lastModified": "2026-11-01T11:44:21.955Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
-      "status": "passed",
-      "metrics": {
-        "buttonsTotal": 8,
-        "buttonsWithActions": 8,
-        "deadButtons": 0,
-        "linksTotal": 12,
-        "linksValid": 12,
-        "nativeAlerts": 0,
-        "contrastCompliant": true,
-        "swrCalls": 2,
-        "modalsTotal": 1
-      },
-      "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
-    },
-    "pages/transactions/transactions.html": {
-      "pageName": "Immutable Points Ledger",
-      "route": "transactions",
-      "fileHash": "sha256:2b434d8727a9bacd4a468714ab76d61c8c28b3074c8c385ce8bd231d1e80ad20",
-      "lastModified": "2026-11-01T11:44:21.956Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
-      "status": "passed",
-      "metrics": {
-        "buttonsTotal": 8,
-        "buttonsWithActions": 8,
-        "deadButtons": 0,
-        "linksTotal": 12,
-        "linksValid": 12,
-        "nativeAlerts": 0,
-        "contrastCompliant": true,
-        "swrCalls": 2,
-        "modalsTotal": 1
-      },
-      "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
-    },
-    "pages/liability-accounting/liability-accounting.html": {
-      "pageName": "Liability & Breakage (IFRS 15)",
-      "route": "liability-accounting",
-      "fileHash": "sha256:f6f14eb381b3e23289c21fbe5de9a21614ef2bbb108708cfd28efb6c2e8ba6cd",
-      "lastModified": "2026-11-01T11:44:21.956Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
-      "status": "passed",
-      "metrics": {
-        "buttonsTotal": 8,
-        "buttonsWithActions": 8,
-        "deadButtons": 0,
-        "linksTotal": 12,
-        "linksValid": 12,
-        "nativeAlerts": 0,
-        "contrastCompliant": true,
-        "swrCalls": 2,
-        "modalsTotal": 1
-      },
-      "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
-    },
-    "pages/retention-analytics/retention-analytics.html": {
-      "pageName": "Cohort ROI & Simulator",
-      "route": "retention-analytics",
-      "fileHash": "sha256:512e03c60cfb89c71708563e0814f3564b8c10e5fbea840cfa47d2206f79170e",
-      "lastModified": "2026-11-01T11:44:21.957Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
-      "status": "passed",
-      "metrics": {
-        "buttonsTotal": 8,
-        "buttonsWithActions": 8,
-        "deadButtons": 0,
-        "linksTotal": 12,
-        "linksValid": 12,
-        "nativeAlerts": 0,
-        "contrastCompliant": true,
-        "swrCalls": 2,
-        "modalsTotal": 1
-      },
-      "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
-    },
-    "pages/member-detail/member-detail.html": {
-      "pageName": "Member Wallet, Tier & Pass Detail",
-      "route": "member-detail",
-      "fileHash": "sha256:b282e601568de80b8a323390a5b688d18b96e6175e89b8b6db7ab9db298bb719",
-      "lastModified": "2026-11-01T11:44:21.957Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
-      "status": "passed",
-      "metrics": {
-        "buttonsTotal": 9,
-        "buttonsWithActions": 9,
-        "deadButtons": 0,
-        "linksTotal": 14,
-        "linksValid": 14,
-        "nativeAlerts": 0,
-        "contrastCompliant": true,
-        "swrCalls": 0,
-        "modalsTotal": 1
-      },
-      "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
-    },
-    "pages/transaction-detail/transaction-detail.html": {
-      "pageName": "Ledger Entry & Source Inspector",
-      "route": "transaction-detail",
-      "fileHash": "sha256:a152354a6392d6d02892e50d236b6252ea9f8c40280decabbfaff37d6e8e168c",
-      "lastModified": "2026-11-01T11:44:21.957Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
-      "status": "passed",
-      "metrics": {
-        "buttonsTotal": 9,
-        "buttonsWithActions": 9,
-        "deadButtons": 0,
-        "linksTotal": 14,
-        "linksValid": 14,
-        "nativeAlerts": 0,
-        "contrastCompliant": true,
-        "swrCalls": 0,
-        "modalsTotal": 1
-      },
-      "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
-    },
-    "pages/liability-detail/liability-detail.html": {
-      "pageName": "IFRS 15 Liability Roll-Forward",
-      "route": "liability-detail",
-      "fileHash": "sha256:2392a398769b394c26c160744fa5b986222a2596ab0bf19cabac314c975bbf52",
-      "lastModified": "2026-11-01T11:44:21.958Z",
-      "lastTested": "2026-11-01T11:44:22.064Z",
-      "status": "passed",
-      "metrics": {
-        "buttonsTotal": 7,
-        "buttonsWithActions": 7,
+        "buttonsTotal": 6,
+        "buttonsWithActions": 6,
         "deadButtons": 0,
         "linksTotal": 14,
         "linksValid": 14,
         "nativeAlerts": 0,
         "contrastCompliant": true,
         "swrCalls": 1,
-        "modalsTotal": 1
+        "modalsTotal": 0
       },
       "issues": [],
-      "warnings": [
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_LIGHT_BACKGROUND",
-          "message": "Container has \"bg-white\" without a corresponding \"dark:bg-*\" variant class (sidebar w-64 bg-white border-r border-slate-200 fl).",
-          "snippet": "<div class=\"sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none\">"
-        },
-        {
-          "rule": "Pass 11: Dark & Light Theme Compliance",
-          "type": "HARDCODED_DARK_TEXT",
-          "message": "Text has hardcoded dark color without a corresponding \"dark:text-*\" variant (bg-slate-50 text-slate-900 font-sans antialiased m).",
-          "snippet": "<div class=\"bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex\">"
-        }
-      ]
+      "warnings": []
+    },
+    "pages/rewards/rewards.html": {
+      "pageName": "Reward Offers & Checkout Slider",
+      "route": "rewards",
+      "fileHash": "sha256:acacd080c8725dc1e8cc5b1f89385f1ca3beedbd9df863f45f48237c9f86d77b",
+      "lastModified": "2026-11-02T09:49:18.459Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
+      "status": "passed",
+      "metrics": {
+        "buttonsTotal": 6,
+        "buttonsWithActions": 6,
+        "deadButtons": 0,
+        "linksTotal": 14,
+        "linksValid": 14,
+        "nativeAlerts": 0,
+        "contrastCompliant": true,
+        "swrCalls": 1,
+        "modalsTotal": 0
+      },
+      "issues": [],
+      "warnings": []
+    },
+    "pages/referrals/referrals.html": {
+      "pageName": "Advocate Referrals & Fraud Queue",
+      "route": "referrals",
+      "fileHash": "sha256:af80992c67633b687b51fcd2b50b6f0efe4f8ac47226a6ef2de2ccc2b57b113d",
+      "lastModified": "2026-11-02T09:49:18.459Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
+      "status": "passed",
+      "metrics": {
+        "buttonsTotal": 6,
+        "buttonsWithActions": 6,
+        "deadButtons": 0,
+        "linksTotal": 14,
+        "linksValid": 14,
+        "nativeAlerts": 0,
+        "contrastCompliant": true,
+        "swrCalls": 0,
+        "modalsTotal": 0
+      },
+      "issues": [],
+      "warnings": []
+    },
+    "pages/transactions/transactions.html": {
+      "pageName": "Immutable Points Ledger",
+      "route": "transactions",
+      "fileHash": "sha256:56ef3d0346d2f63a73d5c6a986170a909ba9eeec0c1bc444afe1c9895b8d3c72",
+      "lastModified": "2026-11-02T09:49:18.459Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
+      "status": "passed",
+      "metrics": {
+        "buttonsTotal": 6,
+        "buttonsWithActions": 6,
+        "deadButtons": 0,
+        "linksTotal": 14,
+        "linksValid": 14,
+        "nativeAlerts": 0,
+        "contrastCompliant": true,
+        "swrCalls": 1,
+        "modalsTotal": 0
+      },
+      "issues": [],
+      "warnings": []
+    },
+    "pages/liability-accounting/liability-accounting.html": {
+      "pageName": "Liability & Breakage (IFRS 15)",
+      "route": "liability-accounting",
+      "fileHash": "sha256:5da71c81c03ffd07e830f3ce1c012f07f184cfffce8d70a2d11ae82ab5e9f999",
+      "lastModified": "2026-11-02T09:49:18.460Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
+      "status": "passed",
+      "metrics": {
+        "buttonsTotal": 6,
+        "buttonsWithActions": 6,
+        "deadButtons": 0,
+        "linksTotal": 14,
+        "linksValid": 14,
+        "nativeAlerts": 0,
+        "contrastCompliant": true,
+        "swrCalls": 1,
+        "modalsTotal": 0
+      },
+      "issues": [],
+      "warnings": []
+    },
+    "pages/retention-analytics/retention-analytics.html": {
+      "pageName": "Cohort ROI & Simulator",
+      "route": "retention-analytics",
+      "fileHash": "sha256:962dc37af3e9ca3037aa51f8ce283bc4dbc2b6e69b3523c9ce49cdde44eab6b4",
+      "lastModified": "2026-11-02T09:49:18.460Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
+      "status": "passed",
+      "metrics": {
+        "buttonsTotal": 6,
+        "buttonsWithActions": 6,
+        "deadButtons": 0,
+        "linksTotal": 14,
+        "linksValid": 14,
+        "nativeAlerts": 0,
+        "contrastCompliant": true,
+        "swrCalls": 1,
+        "modalsTotal": 0
+      },
+      "issues": [],
+      "warnings": []
+    },
+    "pages/member-detail/member-detail.html": {
+      "pageName": "Member Wallet, Tier & Pass Detail",
+      "route": "member-detail",
+      "fileHash": "sha256:ea89eb337374189917f0d95ab02faab44b1a6901620fa7a9fac9bfd5d3c257ff",
+      "lastModified": "2026-11-02T09:49:18.460Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
+      "status": "passed",
+      "metrics": {
+        "buttonsTotal": 5,
+        "buttonsWithActions": 5,
+        "deadButtons": 0,
+        "linksTotal": 15,
+        "linksValid": 15,
+        "nativeAlerts": 0,
+        "contrastCompliant": true,
+        "swrCalls": 0,
+        "modalsTotal": 0
+      },
+      "issues": [],
+      "warnings": []
+    },
+    "pages/transaction-detail/transaction-detail.html": {
+      "pageName": "Ledger Entry & Source Inspector",
+      "route": "transaction-detail",
+      "fileHash": "sha256:5664dfa7311919c2898f691d2ec18056c30af813cde490dafcd0dafb4894b349",
+      "lastModified": "2026-11-02T09:49:18.461Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
+      "status": "passed",
+      "metrics": {
+        "buttonsTotal": 5,
+        "buttonsWithActions": 5,
+        "deadButtons": 0,
+        "linksTotal": 15,
+        "linksValid": 15,
+        "nativeAlerts": 0,
+        "contrastCompliant": true,
+        "swrCalls": 0,
+        "modalsTotal": 0
+      },
+      "issues": [],
+      "warnings": []
+    },
+    "pages/liability-detail/liability-detail.html": {
+      "pageName": "IFRS 15 Liability Roll-Forward",
+      "route": "liability-detail",
+      "fileHash": "sha256:bcfefee787167b9ba5a5390f9cdac70ffd97ccafc93cd0833ddb87d882199851",
+      "lastModified": "2026-11-02T09:49:18.461Z",
+      "lastTested": "2026-11-02T09:49:18.595Z",
+      "status": "passed",
+      "metrics": {
+        "buttonsTotal": 5,
+        "buttonsWithActions": 5,
+        "deadButtons": 0,
+        "linksTotal": 15,
+        "linksValid": 15,
+        "nativeAlerts": 0,
+        "contrastCompliant": true,
+        "swrCalls": 0,
+        "modalsTotal": 0
+      },
+      "issues": [],
+      "warnings": []
     }
   },
   "e2eSuites": {
@@ -580,6 +424,16 @@
     "suites": []
   },
   "history": [
+    {
+      "timestamp": "2026-11-02T09:49:18.595Z",
+      "action": "qa_full_audit",
+      "commit": "3ee8dec",
+      "complianceRate": 100,
+      "pagesAudited": 12,
+      "status": "passed",
+      "agent": "Antigravity",
+      "details": "12/12 pages passed. Completed 20/20 QA passes."
+    },
     {
       "timestamp": "2026-11-01T11:44:22.064Z",
       "action": "qa_full_audit",

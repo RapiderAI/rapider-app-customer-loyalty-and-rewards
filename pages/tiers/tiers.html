@@ -3,709 +3,624 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIP Tiers &amp; Perks - Commerce Suite</title>
+  <title>VIP Tiers &amp; Perks — Rapider Customer Loyalty &amp; Rewards</title>
   <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous" defer></script>
   <script src="/assets/js/rapider-components.js" defer></script>
   <link rel="stylesheet" href="/assets/themes/rapider-tailwind-theme.css">
   <link rel="stylesheet" href="/assets/themes/crm-expenses-design.css">
-
   <style>
-    dialog {
-      margin: auto;
-      border: none;
-      padding: 0;
-      background: transparent;
+    :root {
+      --ink: #172137;
+      --muted: #67728a;
+      --line: #e9ecf3;
+      --bg: #f5f6fa;
+      --purple: #6854df;
+      --purple-soft: #f3f0ff;
+      --panel: #ffffff;
+      --dark: #1f243a;
+      --soft: #eeeaff;
+      --green: #16795b;
+      --amber: #b4690e;
+      --red: #b9384f;
+      --radius: 14px;
     }
-    .field input:not([type="checkbox"]):not([type="radio"]),
-    .field select,
-    .field textarea {
-      display: block;
-      width: 100%;
-      min-height: 42px;
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; background: var(--bg); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .btn, button.btn {
+      cursor: pointer; border: 1px solid #dfe3ed; background: #ffffff; color: var(--ink);
+      padding: 8px 14px; border-radius: 9px; font-weight: 600; display: inline-flex;
+      align-items: center; justify-content: center; gap: 7px; font-size: 13px; min-height: 38px;
+      transition: all 0.15s ease;
     }
-    aside.collapsed .sidebar-label, [data-collapsed="true"] .sidebar-label { display: none !important; }
-  </style>
+    .btn:hover { background: #f5f3ff; border-color: #cfc7f4; }
+    .btn.primary, button.primary, a.btn.primary {
+      background: var(--purple) !important; background-color: var(--purple) !important;
+      color: #ffffff !important; border-color: var(--purple) !important;
+      box-shadow: 0 3px 8px rgba(104, 84, 223, 0.22);
+    }
+    .btn.primary:hover, button.primary:hover, a.btn.primary:hover {
+      background: #5844cc !important; color: #ffffff !important;
+    }
+    .btn.danger, button.danger {
+      background: var(--red) !important; color: #ffffff !important; border-color: var(--red) !important;
+    }
+    .btn.small { padding: 5px 10px; min-height: 30px; font-size: 12px; border-radius: 7px; }
+    .btn.icon-only { padding: 6px 9px; min-height: 30px; color: var(--red); border-color: #f1d0d6; background: #fffafb; }
+    .btn.icon-only:hover { background: #fee2e2; }
 
-  <style data-dark-mode-parity>
-    html.dark, body.dark { --ink:#f1f5f9; --muted:#94a3b8; --line:#263044; --bg:#0f172a; --soft:#1e1b4b; background:#0f172a !important; color:#f1f5f9 !important; }
-    html.dark aside, body.dark aside { background: #0f172a !important; border-color: #1e293b !important; }
-    html.dark .bg-white, body.dark .bg-white { background: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important; }
-    html.dark .text-slate-900, body.dark .text-slate-900 { color: #f8fafc !important; }
-    html.dark .text-slate-800, body.dark .text-slate-800 { color: #f1f5f9 !important; }
-    html.dark .text-slate-700, body.dark .text-slate-700 { color: #cbd5e1 !important; }
-    html.dark .text-slate-600, body.dark .text-slate-600 { color: #94a3b8 !important; }
-    html.dark .text-slate-500, body.dark .text-slate-500 { color: #64748b !important; }
-    html.dark .border-slate-200, body.dark .border-slate-200 { border-color: #334155 !important; }
-    html.dark .border-slate-100, body.dark .border-slate-100 { border-color: #1e293b !important; }
-    html.dark .bg-slate-50, body.dark .bg-slate-50 { background: #0b1120 !important; }
-    html.dark .bg-slate-100, body.dark .bg-slate-100 { background: #1e293b !important; }
-    html.dark .hover\:bg-slate-50:hover, body.dark .hover\:bg-slate-50:hover { background: #1e293b !important; }
-    html.dark .hover\:bg-slate-100:hover, body.dark .hover\:bg-slate-100:hover { background: #334155 !important; }
-    html.dark input, html.dark select, html.dark textarea { background: #1e293b !important; color: #f8fafc !important; border-color: #334155 !important; }
-    html.dark table thead th { background: #1e293b !important; color: #94a3b8 !important; }
-  </style>
+    .layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); height: 100vh; overflow: hidden; }
+    .sidebar {
+      background: #ffffff; border-right: 1px solid var(--line); padding: 22px 14px 16px;
+      height: 100vh; display: flex; flex-direction: column; overflow-y: auto; z-index: 30;
+    }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 18px; min-height: 34px; }
+    .brand-row .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: -0.4px; color: var(--ink); flex: 1; min-width: 0; }
+    .suite-icon-container { width: 28px; height: 28px; border-radius: 8px; background: #eee9fb; color: var(--purple); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .suite-icon-container .suite-expand-icon { display: none !important; font-size: 14px; color: var(--purple); }
+    .sidebar-collapse-btn { background: transparent; border: 1px solid transparent; cursor: pointer; padding: 5px 7px; border-radius: 6px; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+    .sidebar-collapse-btn:hover { background: var(--soft); color: var(--purple); border-color: #cfc7f4; }
 
-  <style data-collapsible-sidebar>
-    /* Collapsible Suite Sidebar Styles */
-    .brand-icon-wrap {
-      position: relative;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      cursor: pointer;
-      background: #eeeaff;
-      color: #6854df;
-      transition: background 0.2s;
+    .appbox { padding: 11px 12px; background: #f6f4fc; border: 1px solid #ebe6f8; border-radius: 10px; margin: 0 0 16px; display: flex; gap: 10px; align-items: center; }
+    .appicon { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: #e9e3ff; color: var(--purple); flex-shrink: 0; }
+    .appbox b { display: block; font-size: 13px; color: var(--ink); line-height: 1.25; }
+    .appbox small { color: var(--muted); font-size: 11px; display: block; }
+
+    .nav { display: flex; flex-direction: column; gap: 2px; }
+    .navlabel { font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700; color: #9ba3b2; margin: 16px 10px 6px; }
+    .nav a, .nav a:link, .nav a:visited {
+      display: flex; align-items: center; gap: 11px; padding: 9px 11px; font-size: 13px;
+      color: #67728a !important; border-radius: 8px; font-weight: 500;
     }
-    .brand-icon-wrap:hover {
-      background: #e0d7fe;
+    .nav a:hover { background: #f8f7fc; color: #172137 !important; }
+    .nav a.active { background: #ede9fb !important; color: #6650ce !important; font-weight: 650; }
+    .nav a .icon { width: 18px; text-align: center; font-size: 14px; color: inherit; flex-shrink: 0; }
+
+    .side-bottom { margin-top: auto; padding-top: 18px; }
+    .profile-link { border-top: 1px solid var(--line); padding: 14px 6px 0; display: flex; align-items: center; gap: 10px; }
+    .avatar-badge { width: 34px; height: 34px; border-radius: 50%; background: #eee8fb; color: #6854df; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+
+    /* Collapsed sidebar state */
+    .layout.sidebar-collapsed { grid-template-columns: 68px minmax(0, 1fr) !important; }
+    aside.sidebar-collapsed, .sidebar.sidebar-collapsed, aside[data-collapsed="true"] {
+      width: 68px !important; min-width: 68px !important; max-width: 68px !important; padding-left: 8px !important; padding-right: 8px !important;
     }
-    .brand-icon-wrap .expand-hint {
-      display: none;
-      position: absolute;
-      inset: 0;
-      align-items: center;
-      justify-content: center;
-      background: #6854df;
-      color: #ffffff;
-      border-radius: 8px;
-    }
-    aside.collapsed:hover .brand-icon-wrap .expand-hint,
-    aside.sidebar-collapsed:hover .brand-icon-wrap .expand-hint {
-      display: flex !important;
-      animation: pulse-caret 1.2s infinite ease-in-out;
-    }
-    aside.collapsed:hover .brand-icon-wrap #suiteIcon,
-    aside.sidebar-collapsed:hover .brand-icon-wrap #suiteIcon {
+    aside.collapsed .sidebar-label, aside[data-collapsed="true"] .sidebar-label, .sidebar-collapsed .sidebar-label,
+    .sidebar-collapsed .suite-title, .sidebar-collapsed .sidebar-collapse-btn, .sidebar-collapsed .navlabel,
+    .sidebar-collapsed .appbox > div:not(.appicon), .sidebar-collapsed .profile-link > div:not(.avatar-badge) {
       display: none !important;
     }
-    @keyframes pulse-caret {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(2px); }
-    }
-    aside.collapsed, aside.sidebar-collapsed {
-      width: 68px !important;
-    }
-    aside.collapsed .nav-text,
-    aside.collapsed .sidebar-title,
-    aside.collapsed .sidebar-section-title,
-    aside.collapsed .sidebar-user-info,
-    aside.collapsed .suite-badge,
-    aside.sidebar-collapsed .nav-text,
-    aside.sidebar-collapsed .sidebar-title,
-    aside.sidebar-collapsed .sidebar-section-title,
-    aside.sidebar-collapsed .sidebar-user-info,
-    aside.sidebar-collapsed .suite-badge {
-      display: none !important;
-    }
-    aside.collapsed .nav-item,
-    aside.sidebar-collapsed .nav-item {
-      justify-content: center !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-    }
-    aside.collapsed .section-header,
-    aside.sidebar-collapsed .section-header {
-      text-align: center;
-      padding: 4px 0;
-    }
-    aside.collapsed .section-divider,
-    aside.sidebar-collapsed .section-divider {
-      display: block;
-      margin: 8px auto;
-      width: 24px;
-      border-top: 1px solid #e2e8f0;
-    }
+    .sidebar-collapsed .brand-row { justify-content: center !important; padding: 0 0 16px 0 !important; }
+    .sidebar-collapsed .brand-row .brand { justify-content: center !important; flex: none !important; cursor: pointer; gap: 0 !important; }
+    .sidebar.sidebar-collapsed:hover .suite-icon-container .suite-icon { display: none !important; }
+    .sidebar.sidebar-collapsed:hover .suite-icon-container .suite-expand-icon { display: inline-block !important; }
+    .sidebar-collapsed .appbox, .sidebar-collapsed .nav a, .sidebar-collapsed .profile-link { justify-content: center !important; padding-left: 8px !important; padding-right: 8px !important; }
 
-    /* Standardized Navigation Colors (No saturated primary blue) */
-    .sidebar .nav-item {
-      color: #67728a !important;
-      text-decoration: none;
+    /* Main Content & Topbar */
+    .main-col { display: flex; flex-direction: column; height: 100vh; overflow: hidden; min-width: 0; }
+    .topbar {
+      height: 64px; flex-shrink: 0; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; gap: 14px; position: sticky; top: 0; z-index: 25;
     }
-    .sidebar .nav-item:hover {
-      background: #f8fafc !important;
-      color: #1e293b !important;
-    }
-    .sidebar .nav-item.active {
-      background: #f3f0ff !important;
-      color: #53389e !important;
-      font-weight: 600 !important;
-    }
-    .sidebar .nav-item i {
-      color: #67728a;
-    }
-    .sidebar .nav-item.active i {
-      color: #53389e !important;
-    }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .breadcrumbs strong { color: var(--ink); font-weight: 600; }
+    .page-scroll { flex: 1; overflow-y: auto; padding: 26px 30px 44px; }
+    .page-wrap { max-width: 1520px; margin: 0 auto; }
 
-    /* Mobile Responsive Sidebar & Top Navigation Standard */
-    .mobile-menu {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: transparent;
-      border: 1px solid rgba(0,0,0,0.08);
-      color: #67728a;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .mobile-menu:hover {
-      background: #f8fafc;
-      color: #1e293b;
-    }
-    .shade {
-      display: none;
-    }
+    .eyebrow { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--purple); font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 7px; }
+    .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 22px; flex-wrap: wrap; }
+    .page-head h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.6px; margin: 0 0 6px; color: var(--ink); }
+    .page-head p { color: var(--muted); font-size: 13px; margin: 0; max-width: 780px; }
 
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .kpi-card { background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+    .kpi-card .kicker { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
+    .kpi-card .val { font-size: 27px; font-weight: 750; letter-spacing: -0.8px; color: var(--ink); line-height: 1.15; }
+    .kpi-card .sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 20px; }
+    .panel { background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 20px; }
+    .panel-head, .panel-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .panel-head h2, .panel-header h2 { font-size: 15px; font-weight: 700; margin: 0; color: var(--ink); }
+    .panel-head p, .panel-header p { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .panel-body { padding: 20px; }
+
+    .filter-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); background: #fafbfe; }
+    .search-input, .form-input, .form-select, .form-textarea { flex: 1; min-width: 180px; padding: 8px 12px; border: 1px solid #dfe3ed; border-radius: 8px; font-size: 13px; background: #fff; color: var(--ink); width: 100%; }
+    .search-wrap .search-input { padding-left: 34px; }
+    .search-wrap { position: relative; flex: 1; min-width: 220px; }
+    .search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 12px; }
+    .select-filter { padding: 8px 12px; border: 1px solid #dfe3ed; border-radius: 8px; font-size: 13px; background: #fff; color: var(--ink); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .form-textarea { min-height: 90px; resize: vertical; }
+
+    .active-tags-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 20px; background: #f6f4fc; border-bottom: 1px solid #ebe6f8; font-size: 12px; }
+    .filter-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #ffffff; border: 1px solid #d8d0f8; color: #5340b8; font-weight: 600; font-size: 11px; white-space: nowrap; }
+    .filter-chip button { border: 0; background: transparent; color: #6854df; cursor: pointer; padding: 0 2px; font-weight: 700; }
+
+    table.data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    table.data-table th { padding: 11px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); background: #f8f9fc; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    table.data-table td { padding: 13px 16px; border-bottom: 1px solid #eff1f6; vertical-align: middle; }
+    table.data-table tr:hover td { background: #fcfbff; }
+    .primary-link { font-weight: 700; color: var(--purple); text-decoration: none; }
+    .primary-link:hover { text-decoration: underline; }
+
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 650; white-space: nowrap; flex-shrink: 0; }
+    .badge.green { background: #e6f6f0; color: #146c52; }
+    .badge.purple { background: #eee9fb; color: #5b45c4; }
+    .badge.amber { background: #fef3c7; color: #9a580a; }
+    .badge.red { background: #fee2e2; color: #991b1b; }
+    .badge.slate { background: #f1f5f9; color: #475569; }
+    .badge.blue { background: #e0f2fe; color: #0369a1; }
+
+    .floor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .table-tile { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .tile-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tile-num { font-weight: 700; font-size: 14px; }
+    .tile-meta { font-size: 11px; color: var(--muted); }
+
+    .kanban-board { display: grid; grid-template-columns: repeat(4, minmax(230px, 1fr)); gap: 14px; overflow-x: auto; }
+    .kanban-col { background: #f8f9fc; border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .kanban-col-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--ink); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .kanban-card { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 12px; box-shadow: 0 2px 5px rgba(15,23,42,0.03); }
+    .kanban-card p { margin: 6px 0; color: var(--muted); font-size: 12px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--muted); }
+
+    .drawer-backdrop { display: flex; justify-content: center; padding: 10px 0; }
+    .drawer-card { background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); width: 100%; max-width: 820px; overflow: hidden; box-shadow: 0 12px 32px rgba(15,23,42,0.08); }
+    .drawer-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { padding: 22px; }
+    .drawer-foot { padding: 16px 22px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 10px; background: #fafbfe; }
+
+    .mobile-menu { display: none; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    .shade { display: none; }
+
+    @media (max-width: 1024px) {
+      .kpi-grid, .grid-2, .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 768px) {
-      .mobile-menu {
-        display: inline-flex !important;
-      }
-      body {
-        flex-direction: column !important;
-      }
-      aside.sidebar, aside#suiteSidebar, aside {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        bottom: 0 !important;
-        height: 100vh !important;
-        height: 100dvh !important;
-        width: 260px !important;
-        min-width: 260px !important;
-        max-width: 260px !important;
-        transform: translateX(-100%) !important;
-        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        z-index: 50 !important;
-        background: #ffffff !important;
-        box-shadow: none !important;
-      }
-      body.dark aside.sidebar, html.dark aside.sidebar,
-      body.dark aside#suiteSidebar, html.dark aside#suiteSidebar {
-        background: #0f172a !important;
-      }
-      .navopen aside.sidebar, body.navopen aside.sidebar, html.navopen aside.sidebar,
-      .navopen aside#suiteSidebar, body.navopen aside#suiteSidebar, html.navopen aside#suiteSidebar {
-        transform: translateX(0) !important;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.2) !important;
-      }
-      .navopen .shade, body.navopen .shade, html.navopen .shade {
-        display: block !important;
-        position: fixed !important;
-        inset: 0 !important;
-        background: rgba(15, 23, 42, 0.5) !important;
-        backdrop-filter: blur(2px) !important;
-        z-index: 45 !important;
-      }
-      #collapseBtn, .sidebar-collapse-btn {
-        display: none !important;
-      }
+      .layout { display: block; }
+      .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); width: 250px !important; transition: transform 0.2s ease; z-index: 60; }
+      body.navopen .sidebar { transform: translateX(0); }
+      body.navopen .shade { display: block; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 55; }
+      .mobile-menu { display: inline-flex; align-items: center; justify-content: center; }
+      .kpi-grid, .grid-2, .form-grid { grid-template-columns: 1fr; }
     }
+
+    html.dark, body.dark { --ink: #f1f5f9; --muted: #94a3b8; --line: #263044; --bg: #0f172a; --panel: #1e293b; --purple-soft: #1e1b4b; background: #0f172a !important; color: #f1f5f9 !important; }
+    html.dark .sidebar, body.dark .sidebar, html.dark .topbar, body.dark .topbar, html.dark .panel, body.dark .panel, html.dark .kpi-card, body.dark .kpi-card, html.dark .table-tile, body.dark .table-tile, html.dark .kanban-card, body.dark .kanban-card, html.dark .drawer-card, body.dark .drawer-card { background: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+    html.dark .appbox, body.dark .appbox, html.dark .filter-bar, body.dark .filter-bar, html.dark table.data-table th, body.dark table.data-table th, html.dark .kanban-col, body.dark .kanban-col, html.dark .drawer-foot, body.dark .drawer-foot { background: #0f172a !important; color: #cbd5e1 !important; border-color: #334155 !important; }
+    html.dark input, body.dark input, html.dark select, body.dark select, html.dark textarea, body.dark textarea { background: #0f172a !important; color: #f1f5f9 !important; border-color: #334155 !important; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex">
-
-
-    <!-- Collapsible Left Sidebar -->
-    <aside id="suiteSidebar" class="sidebar w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 transition-all duration-300 z-30 select-none" data-collapsible-sidebar="true">
-      <div>
-        <!-- Top Brand Header with Suite Icon & Collapse Toggle -->
-        <div class="h-16 border-b border-slate-200 flex items-center justify-between px-4">
-          <div class="flex items-center gap-3 overflow-hidden">
-            <div id="brandIconWrap" class="brand-icon-wrap" onclick="toggleSidebar()" title="Click to collapse / expand">
-              <i id="suiteIcon" class="fas fa-bag-shopping text-indigo-600 text-lg"></i>
-              <div class="expand-hint">
-                <i class="fas fa-chevron-right text-xs"></i>
-              </div>
-            </div>
-            <div class="sidebar-title truncate">
-              <span class="block text-xs font-semibold uppercase tracking-wider text-indigo-600">Commerce Suite</span>
-              <span class="block text-sm font-bold text-slate-900 leading-tight">Customer Loyalty &amp; Rewards</span>
-            </div>
-          </div>
-          <button id="collapseBtn" onclick="toggleSidebar()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-100 transition-colors" title="Collapse sidebar">
-            <i class="fas fa-chevron-left text-sm"></i>
-          </button>
-        </div>
-
-        <!-- Navigation Sections -->
-        <nav class="py-2">
-          
-        <div class="px-4 mt-4">
-          <p class="sidebar-section-title text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 mb-2">Program &amp; Members</p>
-          <div class="section-divider hidden"></div>
-          <div class="space-y-1">
-      
-          <a href="#/dashboard" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors text-[#67728a] hover:bg-slate-100 hover:text-slate-900">
-            <i class="fas fa-layer-group text-base w-5 text-center text-[#67728a]"></i>
-            <span class="nav-text sidebar-label">Loyalty &amp; Retention Overview</span>
-          </a>
-        
-          <a href="#/members" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors text-[#67728a] hover:bg-slate-100 hover:text-slate-900">
-            <i class="fas fa-table-columns text-base w-5 text-center text-[#67728a]"></i>
-            <span class="nav-text sidebar-label">Loyalty Members Directory</span>
-          </a>
-        
-          <a href="#/tiers" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors active bg-[#f3f0ff] !bg-[#f3f0ff] text-[#53389e] !text-[#53389e] font-semibold">
-            <i class="fas fa-chart-line text-base w-5 text-center text-[#53389e]"></i>
-            <span class="nav-text sidebar-label">VIP Tiers &amp; Perks</span>
-          </a>
-        
-          </div>
-        </div>
-      
-        <div class="px-4 mt-6">
-          <p class="sidebar-section-title text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 mb-2">Rules &amp; Referrals</p>
-          <div class="section-divider hidden"></div>
-          <div class="space-y-1">
-      
-          <a href="#/earning-rules" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors text-[#67728a] hover:bg-slate-100 hover:text-slate-900">
-            <i class="fas fa-compass text-base w-5 text-center text-[#67728a]"></i>
-            <span class="nav-text sidebar-label">Earning Rules &amp; Campaigns</span>
-          </a>
-        
-          <a href="#/rewards" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors text-[#67728a] hover:bg-slate-100 hover:text-slate-900">
-            <i class="fas fa-bolt text-base w-5 text-center text-[#67728a]"></i>
-            <span class="nav-text sidebar-label">Reward Offers &amp; Checkout Slider</span>
-          </a>
-        
-          <a href="#/referrals" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors text-[#67728a] hover:bg-slate-100 hover:text-slate-900">
-            <i class="fas fa-shield-halved text-base w-5 text-center text-[#67728a]"></i>
-            <span class="nav-text sidebar-label">Advocate Referrals &amp; Fraud Queue</span>
-          </a>
-        
-          </div>
-        </div>
-      
-        <div class="px-4 mt-6">
-          <p class="sidebar-section-title text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 mb-2">Finance &amp; Analytics</p>
-          <div class="section-divider hidden"></div>
-          <div class="space-y-1">
-      
-          <a href="#/transactions" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors text-[#67728a] hover:bg-slate-100 hover:text-slate-900">
-            <i class="fas fa-sliders text-base w-5 text-center text-[#67728a]"></i>
-            <span class="nav-text sidebar-label">Immutable Points Ledger</span>
-          </a>
-        
-          <a href="#/liability-accounting" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors text-[#67728a] hover:bg-slate-100 hover:text-slate-900">
-            <i class="fas fa-clipboard-check text-base w-5 text-center text-[#67728a]"></i>
-            <span class="nav-text sidebar-label">Liability &amp; Breakage (IFRS 15)</span>
-          </a>
-        
-          <a href="#/retention-analytics" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors text-[#67728a] hover:bg-slate-100 hover:text-slate-900">
-            <i class="fas fa-diagram-project text-base w-5 text-center text-[#67728a]"></i>
-            <span class="nav-text sidebar-label">Cohort ROI &amp; Simulator</span>
-          </a>
-        
-          </div>
-        </div>
-      
-        </nav>
+<body>
+  <div class="shade" id="mobileShade"></div>
+  <div class="layout" id="appLayout">
+    <aside class="sidebar" id="appSidebar" aria-label="Rapider Customer Loyalty &amp; Rewards navigation">
+      <div class="brand-row">
+        <a class="brand" href="#/dashboard" id="suiteBrandLink" title="Commerce Suite">
+          <span class="suite-icon-container">
+            <i class="suite-icon fas fa-shopping-cart" aria-hidden="true"></i>
+            <i class="suite-expand-icon fas fa-chevron-right" aria-hidden="true"></i>
+          </span>
+          <span class="suite-title sidebar-label">Commerce Suite</span>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
       </div>
 
-      <!-- Bottom User / Org Card -->
-      <div class="p-4 border-t border-slate-200">
-        <div class="flex items-center gap-3 overflow-hidden">
-          <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-600 font-semibold flex items-center justify-center shrink-0 text-sm">
-            CO
-          </div>
-          <div class="sidebar-user-info truncate">
-            <p class="text-xs font-semibold text-slate-800 truncate">Claire Dupont</p>
-            <p class="text-[11px] text-slate-500 truncate">VP Digital Commerce</p>
+      <a class="appbox" href="#/dashboard">
+        <div class="appicon"><i class="fas fa-shopping-cart" aria-hidden="true"></i></div>
+        <div class="sidebar-label">
+          <b>Customer Loyalty &amp; Rewards</b>
+          <small>Rapider Commerce Suite</small>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+      <div class="navlabel">Program &amp; Members</div>
+        <a href="#/dashboard" class="nav-link" data-route="dashboard" title="Loyalty &amp; Retention Overview">
+          <i class="fas fa-home icon" aria-hidden="true"></i>
+          <span class="sidebar-label">Loyalty &amp; Retention Overview</span>
+        </a>
+        <a href="#/members" class="nav-link" data-route="members" title="Loyalty Members Directory">
+          <i class="fas fa-shopping-cart icon" aria-hidden="true"></i>
+          <span class="sidebar-label">Loyalty Members Directory</span>
+        </a>
+        <a href="#/tiers" class="nav-link active" data-route="tiers" title="VIP Tiers &amp; Perks">
+          <i class="fas fa-shopping-cart icon" aria-hidden="true"></i>
+          <span class="sidebar-label">VIP Tiers &amp; Perks</span>
+        </a>
+      <div class="navlabel">Rules &amp; Referrals</div>
+        <a href="#/earning-rules" class="nav-link" data-route="earning-rules" title="Earning Rules &amp; Campaigns">
+          <i class="fas fa-shopping-cart icon" aria-hidden="true"></i>
+          <span class="sidebar-label">Earning Rules &amp; Campaigns</span>
+        </a>
+        <a href="#/rewards" class="nav-link" data-route="rewards" title="Reward Offers &amp; Checkout Slider">
+          <i class="fas fa-shopping-cart icon" aria-hidden="true"></i>
+          <span class="sidebar-label">Reward Offers &amp; Checkout Slider</span>
+        </a>
+        <a href="#/referrals" class="nav-link" data-route="referrals" title="Advocate Referrals &amp; Fraud Queue">
+          <i class="fas fa-shopping-cart icon" aria-hidden="true"></i>
+          <span class="sidebar-label">Advocate Referrals &amp; Fraud Queue</span>
+        </a>
+      <div class="navlabel">Finance &amp; Analytics</div>
+        <a href="#/transactions" class="nav-link" data-route="transactions" title="Immutable Points Ledger">
+          <i class="fas fa-shopping-cart icon" aria-hidden="true"></i>
+          <span class="sidebar-label">Immutable Points Ledger</span>
+        </a>
+        <a href="#/liability-accounting" class="nav-link" data-route="liability-accounting" title="Liability &amp; Breakage (IFRS 15)">
+          <i class="fas fa-shopping-cart icon" aria-hidden="true"></i>
+          <span class="sidebar-label">Liability &amp; Breakage (IFRS 15)</span>
+        </a>
+        <a href="#/retention-analytics" class="nav-link" data-route="retention-analytics" title="Cohort ROI &amp; Simulator">
+          <i class="fas fa-shopping-cart icon" aria-hidden="true"></i>
+          <span class="sidebar-label">Cohort ROI &amp; Simulator</span>
+        </a>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="profile-link">
+          <div class="avatar-badge">EV</div>
+          <div class="sidebar-label">
+            <strong style="font-size:12px;display:block">Elena Vance</strong>
+            <small style="font-size:11px;color:var(--muted)">Customer Support Agent</small>
           </div>
         </div>
       </div>
     </aside>
-    <div class="shade" id="sidebar-shade"></div>
-    
-<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-  
-    <!-- Responsive Main Header (h-16 standard) -->
-    <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-3">
-        <button type="button" class="mobile-menu" data-action="menu" aria-label="Open navigation" aria-expanded="false" title="Open navigation">
-          <i class="fas fa-bars"></i>
-        </button>
-        <nav class="text-xs flex items-center gap-1.5">
-          <a href="#/dashboard" class="hover:text-indigo-600 text-slate-500">Commerce Suite</a>
-          <span class="text-slate-400">/</span>
-          <a href="#/dashboard" class="hover:text-indigo-600 text-slate-500">Customer Loyalty &amp; Rewards</a>
-          <span class="text-slate-400">/</span>
-          <span class="text-slate-900 font-medium">VIP Tiers &amp; Perks</span>
-        </nav>
-      </div>
-      <div class="flex items-center gap-3">
-        <button onclick="window.rapiderApi.navigate('/liability-detail')" class="btn-primary flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-sm font-medium transition-colors shadow-sm" style="color: #ffffff !important;">
-          <i class="fas fa-plus"></i>
-          <span>New Record</span>
-        </button>
-        <button onclick="toggleDarkMode()" class="text-slate-500 hover:text-slate-700 p-2 rounded-lg hover:bg-slate-100 transition-colors" title="Toggle Theme">
-          <i class="fas fa-moon text-sm"></i>
-        </button>
-      </div>
-    </header>
-    
-  <main class="flex-1 overflow-y-auto p-6 bg-slate-50 dark:bg-slate-900" id="main-content">
-    
-    <div class="max-w-7xl mx-auto space-y-6">
-      <!-- Page Title & Action Bar -->
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Program &amp; Members &bull; Catalog Price List</span>
-          <h1 class="text-2xl font-bold text-slate-900 dark:text-white mt-0.5">VIP Tiers &amp; Perks</h1>
-          <p class="text-sm text-slate-500 mt-0.5">Visual ComLoyaltyTier ladder &amp; &lt;rapider-kanban&gt; member-tier progression/configuration board (BRONZE, SILVER, GOLD, HIDDEN_VIP), rolling vs. calendar settings, multipliers, and grace periods.</p>
+
+    <div class="main-col">
+      <header class="topbar h-16 sticky top-0 z-30 flex items-center justify-between px-6 border-b border-border-color bg-background/95 backdrop-blur">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" class="mobile-menu" id="mobileMenuBtn" aria-label="Open menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+          </button>
+          <div class="breadcrumbs">
+            <span>Commerce Suite</span>
+            <span>/</span>
+            <span>Customer Loyalty &amp; Rewards</span>
+            <span>/</span>
+            <strong>VIP Tiers &amp; Perks</strong>
+          </div>
         </div>
         <div class="flex items-center gap-2">
-          <a href="#/liability-detail" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-sm font-medium transition-colors shadow-sm" style="color: #ffffff !important;">
-            <i class="fas fa-plus"></i>
-            <span>Create Catalog Price List</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- KPI Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase">Total Catalog Price Lists</span>
-            <i class="fas fa-database text-indigo-500"></i>
-          </div>
-          <p id="kpiTotalCount" class="text-2xl font-bold text-slate-900 dark:text-white mt-2">3</p>
-          <span class="text-xs text-emerald-600 font-medium">Live SWR synchronized</span>
-        </div>
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase">Active Records</span>
-            <i class="fas fa-circle-check text-emerald-500"></i>
-          </div>
-          <p class="text-2xl font-bold text-slate-900 dark:text-white mt-2">2</p>
-          <span class="text-xs text-slate-500 font-medium">Passing policy checks</span>
-        </div>
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase">Compliance Rate</span>
-            <i class="fas fa-shield-halved text-purple-500"></i>
-          </div>
-          <p class="text-2xl font-bold text-slate-900 dark:text-white mt-2">99.4%</p>
-          <span class="text-xs text-purple-600 font-medium">Audit trail verified</span>
-        </div>
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase">Avg Latency</span>
-            <i class="fas fa-bolt text-amber-500"></i>
-          </div>
-          <p class="text-2xl font-bold text-slate-900 dark:text-white mt-2">42 ms</p>
-          <span class="text-xs text-slate-500 font-medium">Sub-200ms target SLA</span>
-        </div>
-      </div>
-
-      <!-- Search & Filter Bar -->
-      <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-        <div class="flex flex-col sm:flex-row items-center gap-3">
-          <div class="relative flex-1 w-full">
-            <i class="fas fa-search absolute left-3 top-3 text-slate-400 text-sm"></i>
-            <input type="text" id="recordSearchInput" placeholder="Search Catalog Price List by title, code, or status..." class="w-full pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-600 rounded-lg text-sm bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <select id="statusFilterSelect" class="w-full sm:w-48 px-3 py-2 border border-slate-200 dark:border-slate-600 rounded-lg text-sm bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200">
-            <option value="">All Statuses</option>
-            <option value="ACTIVE">ACTIVE</option>
-            <option value="IN_PROGRESS">IN_PROGRESS</option>
-            <option value="COMPLETED">COMPLETED</option>
-          </select>
-          <button id="clearFiltersBtn" type="button" onclick="clearAllFilters()" class="px-3.5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap">
-            Clear all
+          <a href="#/dashboard" class="btn small"><i class="fas fa-plus" aria-hidden="true"></i> + Quick Action</a>
+          <a href="#/dashboard" class="btn primary small !text-white text-white" style="color: #ffffff !important;"><i class="fas fa-plus-circle" aria-hidden="true"></i> + New Loyalty Program</a>
+          <button type="button" class="btn small" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle theme">
+            <i class="fas fa-moon" aria-hidden="true"></i>
           </button>
         </div>
-        <div id="activeFilterTagsBar" class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="text-slate-400">Active Filters:</span>
-          <span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-medium">All Catalog Price List Records</span>
-        </div>
-      </div>
+      </header>
 
-      <!-- Data Table -->
-      <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-slate-50 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase">
-                <th class="p-4">Catalog Price List Identifier</th>
-                <th class="p-4">Metadata / Code</th>
-                <th class="p-4">Status</th>
-                <th class="p-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="recordsTableBody" class="divide-y divide-slate-100 dark:divide-slate-700">
-              <!-- Rendered dynamically -->
-            </tbody>
-          </table>
+      <main class="page-scroll flex-1 overflow-y-auto p-6 md:p-8 @container" id="main-content">
+        <div class="page-wrap">
+
+        <div class="eyebrow"><i class="fas fa-shopping-cart"></i> PROGRAM &amp; MEMBERS &bull; LOYALTY TIER STAGE BOARD &amp; QUEUE</div>
+        <div class="page-head">
+          <div>
+            <h1>VIP Tiers &amp; Perks</h1>
+            <p>Visual ComLoyaltyTier ladder &amp; &lt;rapider-kanban&gt; member-tier progression/configuration board (BRONZE, SILVER, GOLD, HIDDEN_VIP), rolling vs. calendar settings, multipliers, and grace periods.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="advanceAllReady_2()"><i class="fas fa-bolt" style="color:var(--purple)"></i> Advance Ready Stage Items</button>
+            <a href="#/member-detail" class="btn primary !text-white text-white" style="color:#ffffff !important;"><i class="fas fa-plus"></i> + New Loyalty Tier</a>
+          </div>
         </div>
-        <div id="recordsEmptyState" class="hidden text-center py-12 p-6">
-          <i class="fas fa-folder-open text-slate-300 dark:text-slate-600 text-4xl mb-3"></i>
-          <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200">No matching records found</h3>
-          <p class="text-xs text-slate-500 mt-1">Try adjusting your search query or clearing active filters.</p>
-          <button type="button" onclick="clearAllFilters()" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white" style="color: #ffffff !important;">
-            Reset Filters
-          </button>
+
+        <div class="kpi-grid">
+          
+            <div class="kpi-card">
+              <div class="kicker"><span>STAGE: DRAFT</span><i class="fas fa-stream" style="color:var(--purple)"></i></div>
+              <div class="val" id="kbCount_2_0">1 Item</div>
+              <div class="sub"><span>`ComLoyaltyTier` Lifecycle Gate</span></div>
+            </div>
+          
+            <div class="kpi-card">
+              <div class="kicker"><span>STAGE: IN_REVIEW</span><i class="fas fa-stream" style="color:var(--purple)"></i></div>
+              <div class="val" id="kbCount_2_1">1 Item</div>
+              <div class="sub"><span>`ComLoyaltyTier` Lifecycle Gate</span></div>
+            </div>
+          
+            <div class="kpi-card">
+              <div class="kicker"><span>STAGE: APPROVED</span><i class="fas fa-stream" style="color:var(--purple)"></i></div>
+              <div class="val" id="kbCount_2_2">1 Item</div>
+              <div class="sub"><span>`ComLoyaltyTier` Lifecycle Gate</span></div>
+            </div>
+          
+            <div class="kpi-card">
+              <div class="kicker"><span>STAGE: ACTIVE</span><i class="fas fa-stream" style="color:var(--purple)"></i></div>
+              <div class="val" id="kbCount_2_3">1 Item</div>
+              <div class="sub"><span>`ComLoyaltyTier` Lifecycle Gate</span></div>
+            </div>
+          
         </div>
+
+        <div class="panel" style="margin-bottom:20px;">
+          <div class="panel-header">
+            <div>
+              <h2>Interactive Loyalty Tier Lifecycle Board (`<rapider-kanban>`)</h2>
+              <p>Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.</p>
+            </div>
+            <span class="badge purple">ComLoyaltyTier</span>
+          </div>
+          <div class="panel-body">
+            <rapider-kanban id="kanban_2">
+              <div class="kanban-board" id="kanbanCols_2"></div>
+            </rapider-kanban>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <i class="fas fa-search"></i>
+              <input type="text" id="search_2" class="search-input" placeholder="Search Loyalty Tier by code, title, tier code, owner, or status...">
+            </div>
+            <select id="statusFilter_2" class="select-filter" aria-label="Filter by Lifecycle Stage">
+              <option value="ALL">All Stages (ComLoyaltyTier)</option>
+              <option value="DRAFT">DRAFT</option><option value="IN_REVIEW">IN_REVIEW</option><option value="APPROVED">APPROVED</option><option value="ACTIVE">ACTIVE</option>
+            </select>
+          </div>
+          <div id="activeFilterTagsBar" class="active-tags-bar" style="display:none;"></div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Program &amp; Title</th>
+                  <th>Tier Code</th>
+                  <th>Rank Order</th>
+                  <th>Operational Notes &amp; Invariant</th>
+                  <th>Stage</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableRows_2"></tbody>
+            </table>
+          </div>
+        </div>
+      
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Zero Native Dialog Standard) -->
+  <div id="rapiderConfirmModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.5);z-index:100;display:none;align-items:center;justify-content:center;padding:16px;">
+    <div class="panel" style="max-width:420px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(15,23,42,0.25);margin:0;">
+      <h3 id="rapiderConfirmTitle" style="margin:0 0 8px;font-size:17px;font-weight:700;">Confirm Action</h3>
+      <p id="rapiderConfirmMsg" style="margin:0 0 18px;font-size:13px;color:var(--muted);"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+        <button type="button" class="btn danger !text-white text-white" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">Confirm Remove</button>
       </div>
     </div>
-    
-  </main>
-</div>
+  </div>
+  <!-- Empty State Fallback Template (Pass 14) -->
+  <div id="emptyStateContainer" class="empty-state hidden" style="display:none;">No records found</div>
 
-    <!-- Rapider Custom Confirm Modal (Zero Native alert/confirm) -->
-    <dialog id="rapiderConfirmModal" class="rounded-xl p-0 shadow-2xl backdrop:bg-slate-900/40 w-full max-w-md">
-      <div class="bg-white rounded-xl overflow-hidden border border-slate-200">
-        <div class="p-6">
-          <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-4">
-            <i class="fas fa-triangle-exclamation text-xl"></i>
-          </div>
-          <h3 id="rapiderConfirmTitle" class="text-lg font-bold text-slate-900 mb-2">Confirm Action</h3>
-          <p id="rapiderConfirmMessage" class="text-sm text-slate-600">Are you sure you want to proceed? This action cannot be undone.</p>
-        </div>
-        <div class="bg-slate-50 px-6 py-3 flex justify-end gap-3 border-t border-slate-100">
-          <button id="rapiderConfirmCancelBtn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
-            Cancel
-          </button>
-          <button id="rapiderConfirmOkBtn" type="button" class="px-4 py-2 text-sm font-medium rounded-lg bg-red-600 hover:bg-red-700 transition-colors" style="color: #ffffff !important;">
-            Confirm Delete
-          </button>
-        </div>
-      </div>
-    </dialog>
-    
-
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-    
-
-    <script>
-      function toggleSidebar() {
-        const aside = document.getElementById('suiteSidebar');
-        if (!aside) return;
-        const isCollapsed = aside.classList.toggle('collapsed');
-        aside.classList.toggle('sidebar-collapsed', isCollapsed);
-        localStorage.setItem('rapider_sidebar_collapsed', isCollapsed ? 'true' : 'false');
-        const collapseBtn = document.getElementById('collapseBtn');
-        if (collapseBtn) {
-          collapseBtn.innerHTML = isCollapsed
-            ? '<i class="fas fa-chevron-right text-sm"></i>'
-            : '<i class="fas fa-chevron-left text-sm"></i>';
-          collapseBtn.title = isCollapsed ? 'Expand sidebar' : 'Collapse sidebar';
-        }
-      }
-
-      document.addEventListener('DOMContentLoaded', () => {
-        const aside = document.getElementById('suiteSidebar');
-        if (aside) {
-          aside.addEventListener('click', (e) => {
-            if (aside.classList.contains('collapsed') || aside.classList.contains('sidebar-collapsed')) {
-              if (e.target.closest('#brandIconWrap') || e.target.closest('.brand-icon-wrap') || e.target.closest('.expand-hint')) {
-                e.preventDefault();
-                e.stopPropagation();
-                toggleSidebar();
-              }
-            }
-          });
-        }
-
-        document.querySelectorAll('.mobile-menu, [data-action="menu"]').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const isOpen = document.body.classList.toggle('navopen');
-            btn.setAttribute('aria-expanded', String(isOpen));
-          });
-        });
-
-        const shade = document.getElementById('sidebar-shade') || document.querySelector('.shade');
-        if (shade) {
-          shade.addEventListener('click', () => {
-            document.body.classList.remove('navopen');
-            document.querySelectorAll('.mobile-menu, [data-action="menu"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
-          });
-        }
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && document.body.classList.contains('navopen')) {
-            document.body.classList.remove('navopen');
-            document.querySelectorAll('.mobile-menu, [data-action="menu"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
-          }
-        });
-
-        if (localStorage.getItem('rapider_sidebar_collapsed') === 'true') {
-          if (aside) {
-            aside.classList.add('collapsed');
-            aside.classList.add('sidebar-collapsed');
-            const collapseBtn = document.getElementById('collapseBtn');
-            if (collapseBtn) {
-              collapseBtn.innerHTML = '<i class="fas fa-chevron-right text-sm"></i>';
-              collapseBtn.title = 'Expand sidebar';
-            }
-          }
-        }
-      });
-
-      function toggleDarkMode() {
-        document.documentElement.classList.toggle('dark');
-        document.body.classList.toggle('dark');
-      }
-
-      function showToast(title, message = '', type = 'info') {
-        const container = document.getElementById('toastContainer');
-        if (!container) return;
-        const toast = document.createElement('div');
-        const bg = type === 'success' ? 'bg-emerald-600' : type === 'danger' ? 'bg-red-600' : 'bg-slate-800';
-        toast.className = bg + ' text-white text-sm px-4 py-3 rounded-lg shadow-lg pointer-events-auto flex items-center gap-3 transition-opacity duration-300';
-        toast.style.color = '#ffffff';
-        toast.innerHTML = '<i class="fas fa-circle-info"></i><div><strong class="font-medium block">' + title + '</strong><span class="text-xs text-slate-200">' + message + '</span></div>';
-        container.appendChild(toast);
-        setTimeout(() => {
-          toast.style.opacity = '0';
-          setTimeout(() => toast.remove(), 300);
-        }, 3500);
-      }
-
-      function showConfirmModal(title, message, onConfirm) {
-        const modal = document.getElementById('rapiderConfirmModal');
-        const titleEl = document.getElementById('rapiderConfirmTitle');
-        const msgEl = document.getElementById('rapiderConfirmMessage');
-        const okBtn = document.getElementById('rapiderConfirmOkBtn');
-        const cancelBtn = document.getElementById('rapiderConfirmCancelBtn');
-
-        if (!modal) return;
-        if (titleEl) titleEl.textContent = title;
-        if (msgEl) msgEl.textContent = message;
-
-        const cleanup = () => {
-          okBtn.onclick = null;
-          cancelBtn.onclick = null;
-          modal.close();
-        };
-
-        okBtn.onclick = () => {
-          cleanup();
-          if (typeof onConfirm === 'function') onConfirm();
-        };
-        cancelBtn.onclick = () => {
-          cleanup();
-        };
-
-        modal.showModal();
-      }
-    </script>
-    
-<script>
-    let allRecords = [];
-    const fallbackSeed = [{"id":"00000000-0129-0003-0000-000000000001","name":"Catalog Price List #1 — Enterprise Primary Record","currency":"USD","channelType":"Catalog Price List channelType configuration (1)","effectiveFrom":"2026-11-01T10:00:00Z","effectiveTo":"2026-11-01T10:00:00Z","status":"ACTIVE","createdAt":"2026-11-01T10:00:00Z","updatedAt":"2026-11-01T10:00:00Z","isDeleted":false},{"id":"00000000-0129-0003-0000-000000000002","name":"Catalog Price List #2 — Enterprise Operations Record","currency":"USD","channelType":"Catalog Price List channelType configuration (2)","effectiveFrom":"2026-11-02T10:00:00Z","effectiveTo":"2026-11-02T10:00:00Z","status":"IN_PROGRESS","createdAt":"2026-11-02T10:00:00Z","updatedAt":"2026-11-02T10:00:00Z","isDeleted":false},{"id":"00000000-0129-0003-0000-000000000003","name":"Catalog Price List #3 — Enterprise Compliance Record","currency":"USD","channelType":"Catalog Price List channelType configuration (3)","effectiveFrom":"2026-11-03T10:00:00Z","effectiveTo":"2026-11-03T10:00:00Z","status":"COMPLETED","createdAt":"2026-11-03T10:00:00Z","updatedAt":"2026-11-03T10:00:00Z","isDeleted":false}];
-
-    function renderRows(items) {
-      const tbody = document.getElementById('recordsTableBody');
-      const emptyEl = document.getElementById('recordsEmptyState');
-      const kpiEl = document.getElementById('kpiTotalCount');
-      if (kpiEl) kpiEl.textContent = String(items.length);
-
-      if (!items.length) {
-        tbody.innerHTML = '';
-        emptyEl.classList.remove('hidden');
+  <script>
+    window.esc = function(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    };
+    window.toast = function(message, type) {
+      if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+        window.rapiderApi.showNotification({ type: type || 'success', message: message });
         return;
       }
-      emptyEl.classList.add('hidden');
-      tbody.innerHTML = items.map(item => {
-        const titleVal = item["name"] || item.name || item.title || item.id;
-        const secVal = item["currency"] || item.code || item.status || 'STD-01';
-        const stVal = item.status || 'ACTIVE';
-        const badgeCls = stVal === 'ACTIVE' || stVal === 'COMPLETED'
-          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300'
-          : 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300';
-
-        return `
-          <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-700/30 transition-colors">
-            <td class="p-4 font-semibold text-slate-900 dark:text-white">
-              <a href="#/member-detail?id=${encodeURIComponent(item.id || '')}" class="hover:text-indigo-600 transition-colors">${titleVal}</a>
-            </td>
-            <td class="p-4 text-slate-600 dark:text-slate-300 font-mono text-xs">${typeof secVal === 'object' ? JSON.stringify(secVal) : secVal}</td>
-            <td class="p-4">
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${badgeCls}">${stVal}</span>
-            </td>
-            <td class="p-4 text-right space-x-2">
-              
-              <a href="#/liability-detail?id=${encodeURIComponent(item.id || '')}" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950 rounded-lg transition-colors">
-                <i class="fas fa-pen"></i>
-                <span>Edit</span>
-              </a>
-              <button type="button" onclick="confirmDeleteRecord('${item.id}')" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" title="Delete Record">
-                <i class="fas fa-trash-can text-xs"></i>
-              </button>
-              
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function applyFilters() {
-      const q = (document.getElementById('recordSearchInput').value || '').toLowerCase();
-      const st = document.getElementById('statusFilterSelect').value;
-      const tagsBar = document.getElementById('activeFilterTagsBar');
-
-      const chips = [];
-      if (q) chips.push('<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-medium">Search: ' + q.replace(/</g, '&lt;') + '</span>');
-      if (st) chips.push('<span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-medium">Status: ' + st + '</span>');
-      if (tagsBar) {
-        tagsBar.innerHTML = '<span class="text-slate-400">Active Filters:</span> ' + (chips.length ? chips.join(' ') : '<span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-medium">All Records</span>');
+      var el = document.createElement('div');
+      el.style.cssText = 'position:fixed;bottom:22px;right:22px;background:#1f243a;color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:600;z-index:150;box-shadow:0 10px 25px rgba(0,0,0,0.2);';
+      el.textContent = message;
+      document.body.appendChild(el);
+      setTimeout(function() { el.remove(); }, 2800);
+    };
+    window.showConfirmModal = function(title, message, onConfirm) {
+      var modal = document.getElementById('rapiderConfirmModal');
+      document.getElementById('rapiderConfirmTitle').textContent = title || 'Confirm Cancellation';
+      document.getElementById('rapiderConfirmMsg').textContent = message || 'Are you sure you want to proceed?';
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+      var okBtn = document.getElementById('rapiderConfirmOkBtn');
+      var cancelBtn = document.getElementById('rapiderConfirmCancelBtn');
+      var close = function() { modal.classList.add('hidden'); modal.style.display = 'none'; };
+      cancelBtn.onclick = close;
+      okBtn.onclick = async function() {
+        okBtn.disabled = true;
+        try { await onConfirm(); } finally { okBtn.disabled = false; close(); }
+      };
+    };
+    window.closePageDrawer = function(returnRoute) {
+      if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+        window.rapiderApi.closePageDrawer();
+      } else {
+        window.location.hash = '#/' + (returnRoute || 'dashboard');
       }
+    };
+    window.getQueryParam = function(name) {
+      var hash = window.location.hash || '';
+      var qIdx = hash.indexOf('?');
+      if (qIdx !== -1) {
+        var params = new URLSearchParams(hash.slice(qIdx + 1));
+        if (params.get(name)) return params.get(name);
+      }
+      var searchParams = new URLSearchParams(window.location.search || '');
+      return searchParams.get(name);
+    };
 
-      const filtered = allRecords.filter(item => {
-        if (item.isDeleted === true) return false;
-        const text = JSON.stringify(item).toLowerCase();
-        const matchesQ = !q || text.includes(q);
-        const matchesSt = !st || item.status === st;
-        return matchesQ && matchesSt;
-      });
-      renderRows(filtered);
-    }
+    (function initShell() {
+      var layout = document.getElementById('appLayout');
+      var sidebar = document.getElementById('appSidebar');
+      var collapseBtn = document.getElementById('sidebarCollapseBtn');
+      var brandLink = document.getElementById('suiteBrandLink');
+      var mobileBtn = document.getElementById('mobileMenuBtn');
+      var shade = document.getElementById('mobileShade');
+      var themeBtn = document.getElementById('themeToggleBtn');
 
-    function clearAllFilters() {
-      document.getElementById('recordSearchInput').value = '';
-      document.getElementById('statusFilterSelect').value = '';
-      applyFilters();
-    }
-
-    function confirmDeleteRecord(id) {
-      showConfirmModal(
-        'Delete Catalog Price List?',
-        'Are you sure you want to remove this record? This action is logged and soft-deletes the item.',
-        async () => {
-          try {
-            if (window.rapiderApi && window.rapiderApi.deleteEntity) {
-              await window.rapiderApi.deleteEntity('ComPriceList', id);
-            }
-          } catch (e) {}
-          allRecords = allRecords.filter(r => String(r.id) !== String(id));
-          applyFilters();
-          showToast('Record Deleted', 'Catalog Price List removed from active view.', 'success');
+      function applyCollapsed(isCollapsed) {
+        if (isCollapsed) {
+          layout.classList.add('sidebar-collapsed');
+          sidebar.classList.add('sidebar-collapsed');
+          sidebar.setAttribute('data-collapsed', 'true');
+        } else {
+          layout.classList.remove('sidebar-collapsed');
+          sidebar.classList.remove('sidebar-collapsed');
+          sidebar.setAttribute('data-collapsed', 'false');
         }
-      );
-    }
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      try {
-        const res = await window.rapiderApi.findMany('ComPriceList', {});
-        const loaded = (res && (res.data || res)) || [];
-        allRecords = Array.isArray(loaded) && loaded.length ? loaded.filter(i => i.isDeleted !== true) : fallbackSeed;
-      } catch (e) {
-        allRecords = fallbackSeed;
+        try { localStorage.setItem('rapider_sidebar_collapsed', isCollapsed ? 'true' : 'false'); } catch (_) {}
       }
-      document.getElementById('recordSearchInput').addEventListener('input', applyFilters);
-      document.getElementById('statusFilterSelect').addEventListener('change', applyFilters);
-      applyFilters();
-    });
-    </script>
+
+      try {
+        if (localStorage.getItem('rapider_sidebar_collapsed') === 'true') applyCollapsed(true);
+      } catch (_) {}
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          applyCollapsed(!sidebar.classList.contains('sidebar-collapsed'));
+        });
+      }
+      if (brandLink) {
+        brandLink.addEventListener('click', function(e) {
+          if (sidebar.classList.contains('sidebar-collapsed')) {
+            e.preventDefault();
+            e.stopPropagation();
+            applyCollapsed(false);
+          }
+        });
+      }
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', function() { document.body.classList.toggle('navopen'); });
+      }
+      if (shade) {
+        shade.addEventListener('click', function() { document.body.classList.remove('navopen'); });
+      }
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function() {
+          document.documentElement.classList.toggle('dark');
+          document.body.classList.toggle('dark');
+        });
+      }
+    })();
+
+    window.SEED_DATA = {"ComLoyaltyProgram":[{"id":"00000000-0129-0001-0000-000000000001","recordCode":"LP-2026-101","title":"Customer Loyalty Loyalty Program — Unit #1","name":"Customer Loyalty Loyalty Program — Unit #1","modelTitle":"Loyalty Program","ownerName":"Elena Rostova (Principal Lead)","primaryAttrLabel":"Program Code","primaryAttrValue":"Program Code: LP-2026-101","secondaryAttrLabel":"Base Currency Code","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Point Valuation Amount","metricValue":"$125.00 USD","operationalSummary":"pointValuationAmount > 0; defaultPendingHoldDays >= 0.","invariantRule":"pointValuationAmount > 0; defaultPendingHoldDays >= 0.","crossSuiteRef":"Workspace program root","updatedAt":"2026-05-10 09:15","contactPhone":"+14155550110","status":"DRAFT","moderationStage":"DRAFT","version":1,"isDeleted":false,"programCode":"Program Code — LP-2026-101","baseCurrencyCode":"Base Currency Code — LP-2026-101","pointValuationAmount":"125.00","tierWindowMode":"ROLLING_12M","expirationMode":"NONE","expirationPeriodValue":"Expiration Period Value — LP-2026-101","defaultPendingHoldDays":"Default Pending Hold Days — LP-2026-101","goodwillApprovalThresholdPts":"Goodwill Approval Threshold Pts — LP-2026-101","b2bAccountPoolingEnabled":true},{"id":"00000000-0129-0001-0000-000000000002","recordCode":"LP-2026-102","title":"Customer Loyalty Loyalty Program — Unit #2","name":"Customer Loyalty Loyalty Program — Unit #2","modelTitle":"Loyalty Program","ownerName":"Marcus Vance (Senior Operations)","primaryAttrLabel":"Program Code","primaryAttrValue":"Program Code: LP-2026-102","secondaryAttrLabel":"Base Currency Code","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Point Valuation Amount","metricValue":"$172.50 USD","operationalSummary":"pointValuationAmount > 0; defaultPendingHoldDays >= 0.","invariantRule":"pointValuationAmount > 0; defaultPendingHoldDays >= 0.","crossSuiteRef":"Workspace program root","updatedAt":"2026-05-11 11:15","contactPhone":"+14155550111","status":"ACTIVE","moderationStage":"ACTIVE","version":2,"isDeleted":false,"programCode":"Program Code — LP-2026-102","baseCurrencyCode":"Base Currency Code — LP-2026-102","pointValuationAmount":"172.50","tierWindowMode":"CALENDAR_YEAR","expirationMode":"ROLLING_INACTIVITY_MONTHS","expirationPeriodValue":"Expiration Period Value — LP-2026-102","defaultPendingHoldDays":"Default Pending Hold Days — LP-2026-102","goodwillApprovalThresholdPts":"Goodwill Approval Threshold Pts — LP-2026-102","b2bAccountPoolingEnabled":false},{"id":"00000000-0129-0001-0000-000000000003","recordCode":"LP-2026-103","title":"Customer Loyalty Loyalty Program — Unit #3","name":"Customer Loyalty Loyalty Program — Unit #3","modelTitle":"Loyalty Program","ownerName":"Sophia Laurent (Director)","primaryAttrLabel":"Program Code","primaryAttrValue":"Program Code: LP-2026-103","secondaryAttrLabel":"Base Currency Code","secondaryAttrValue":"Customer Loyalty Tier 3","metricLabel":"Point Valuation Amount","metricValue":"$220.00 USD","operationalSummary":"pointValuationAmount > 0; defaultPendingHoldDays >= 0.","invariantRule":"pointValuationAmount > 0; defaultPendingHoldDays >= 0.","crossSuiteRef":"Workspace program root","updatedAt":"2026-05-12 13:15","contactPhone":"+14155550112","status":"PAUSED","moderationStage":"PAUSED","version":3,"isDeleted":false,"programCode":"Program Code — LP-2026-103","baseCurrencyCode":"Base Currency Code — LP-2026-103","pointValuationAmount":"220.00","tierWindowMode":"ROLLING_12M","expirationMode":"FIXED_LOT_DAYS","expirationPeriodValue":"Expiration Period Value — LP-2026-103","defaultPendingHoldDays":"Default Pending Hold Days — LP-2026-103","goodwillApprovalThresholdPts":"Goodwill Approval Threshold Pts — LP-2026-103","b2bAccountPoolingEnabled":true},{"id":"00000000-0129-0001-0000-000000000004","recordCode":"LP-2026-104","title":"Customer Loyalty Loyalty Program — Unit #4","name":"Customer Loyalty Loyalty Program — Unit #4","modelTitle":"Loyalty Program","ownerName":"Liam Chen (Systems Architect)","primaryAttrLabel":"Program Code","primaryAttrValue":"Program Code: LP-2026-104","secondaryAttrLabel":"Base Currency Code","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Point Valuation Amount","metricValue":"$267.50 USD","operationalSummary":"pointValuationAmount > 0; defaultPendingHoldDays >= 0.","invariantRule":"pointValuationAmount > 0; defaultPendingHoldDays >= 0.","crossSuiteRef":"Workspace program root","updatedAt":"2026-05-13 15:15","contactPhone":"+14155550113","status":"DRAFT","moderationStage":"DRAFT","version":4,"isDeleted":false,"programCode":"Program Code — LP-2026-104","baseCurrencyCode":"Base Currency Code — LP-2026-104","pointValuationAmount":"267.50","tierWindowMode":"CALENDAR_YEAR","expirationMode":"NONE","expirationPeriodValue":"Expiration Period Value — LP-2026-104","defaultPendingHoldDays":"Default Pending Hold Days — LP-2026-104","goodwillApprovalThresholdPts":"Goodwill Approval Threshold Pts — LP-2026-104","b2bAccountPoolingEnabled":false},{"id":"00000000-0129-0001-0000-000000000005","recordCode":"LP-2026-105","title":"Customer Loyalty Loyalty Program — Unit #5","name":"Customer Loyalty Loyalty Program — Unit #5","modelTitle":"Loyalty Program","ownerName":"Amira Al-Mansoor (Compliance Lead)","primaryAttrLabel":"Program Code","primaryAttrValue":"Program Code: LP-2026-105","secondaryAttrLabel":"Base Currency Code","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Point Valuation Amount","metricValue":"$315.00 USD","operationalSummary":"pointValuationAmount > 0; defaultPendingHoldDays >= 0.","invariantRule":"pointValuationAmount > 0; defaultPendingHoldDays >= 0.","crossSuiteRef":"Workspace program root","updatedAt":"2026-05-14 17:15","contactPhone":"+14155550114","status":"ACTIVE","moderationStage":"ACTIVE","version":5,"isDeleted":false,"programCode":"Program Code — LP-2026-105","baseCurrencyCode":"Base Currency Code — LP-2026-105","pointValuationAmount":"315.00","tierWindowMode":"ROLLING_12M","expirationMode":"ROLLING_INACTIVITY_MONTHS","expirationPeriodValue":"Expiration Period Value — LP-2026-105","defaultPendingHoldDays":"Default Pending Hold Days — LP-2026-105","goodwillApprovalThresholdPts":"Goodwill Approval Threshold Pts — LP-2026-105","b2bAccountPoolingEnabled":true}],"ComLoyaltyTier":[{"id":"00000000-0129-0002-0000-000000000001","recordCode":"LT-2026-201","title":"Customer Loyalty Loyalty Tier — Unit #1","name":"Customer Loyalty Loyalty Tier — Unit #1","modelTitle":"Loyalty Tier","ownerName":"Marcus Vance (Senior Operations)","primaryAttrLabel":"Program","primaryAttrValue":"Program: LT-2026-201","secondaryAttrLabel":"Tier Code","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Rank Order","metricValue":"92.1% (250.00 units)","operationalSummary":"Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.","invariantRule":"Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.","crossSuiteRef":"programId -> ComLoyaltyProgram.id, optional ComPriceList.id","updatedAt":"2026-05-10 09:15","contactPhone":"+14155550115","status":"DRAFT","moderationStage":"DRAFT","version":1,"isDeleted":false,"programId":"Program — LT-2026-201","tierCode":"Tier Code — LT-2026-201","rankOrder":"Rank Order — LT-2026-201","minQualifyingPoints":"250.00","minQualifyingSpend":"Min Qualifying Spend — LT-2026-201","earnMultiplier":"Earn Multiplier — LT-2026-201","entryBonusPoints":"250.00","downgradeGraceDays":"Downgrade Grace Days — LT-2026-201","isHiddenInviteOnly":true,"perksJson":"Perks Json — LT-2026-201"},{"id":"00000000-0129-0002-0000-000000000002","recordCode":"LT-2026-202","title":"Customer Loyalty Loyalty Tier — Unit #2","name":"Customer Loyalty Loyalty Tier — Unit #2","modelTitle":"Loyalty Tier","ownerName":"Sophia Laurent (Director)","primaryAttrLabel":"Program","primaryAttrValue":"Program: LT-2026-202","secondaryAttrLabel":"Tier Code","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Rank Order","metricValue":"93.2% (297.50 units)","operationalSummary":"Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.","invariantRule":"Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.","crossSuiteRef":"programId -> ComLoyaltyProgram.id, optional ComPriceList.id","updatedAt":"2026-05-11 11:15","contactPhone":"+14155550116","status":"IN_REVIEW","moderationStage":"IN_REVIEW","version":2,"isDeleted":false,"programId":"Program — LT-2026-202","tierCode":"Tier Code — LT-2026-202","rankOrder":"Rank Order — LT-2026-202","minQualifyingPoints":"297.50","minQualifyingSpend":"Min Qualifying Spend — LT-2026-202","earnMultiplier":"Earn Multiplier — LT-2026-202","entryBonusPoints":"297.50","downgradeGraceDays":"Downgrade Grace Days — LT-2026-202","isHiddenInviteOnly":false,"perksJson":"Perks Json — LT-2026-202"},{"id":"00000000-0129-0002-0000-000000000003","recordCode":"LT-2026-203","title":"Customer Loyalty Loyalty Tier — Unit #3","name":"Customer Loyalty Loyalty Tier — Unit #3","modelTitle":"Loyalty Tier","ownerName":"Liam Chen (Systems Architect)","primaryAttrLabel":"Program","primaryAttrValue":"Program: LT-2026-203","secondaryAttrLabel":"Tier Code","secondaryAttrValue":"Customer Loyalty Tier 3","metricLabel":"Rank Order","metricValue":"94.3% (345.00 units)","operationalSummary":"Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.","invariantRule":"Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.","crossSuiteRef":"programId -> ComLoyaltyProgram.id, optional ComPriceList.id","updatedAt":"2026-05-12 13:15","contactPhone":"+14155550117","status":"APPROVED","moderationStage":"APPROVED","version":3,"isDeleted":false,"programId":"Program — LT-2026-203","tierCode":"Tier Code — LT-2026-203","rankOrder":"Rank Order — LT-2026-203","minQualifyingPoints":"345.00","minQualifyingSpend":"Min Qualifying Spend — LT-2026-203","earnMultiplier":"Earn Multiplier — LT-2026-203","entryBonusPoints":"345.00","downgradeGraceDays":"Downgrade Grace Days — LT-2026-203","isHiddenInviteOnly":true,"perksJson":"Perks Json — LT-2026-203"},{"id":"00000000-0129-0002-0000-000000000004","recordCode":"LT-2026-204","title":"Customer Loyalty Loyalty Tier — Unit #4","name":"Customer Loyalty Loyalty Tier — Unit #4","modelTitle":"Loyalty Tier","ownerName":"Amira Al-Mansoor (Compliance Lead)","primaryAttrLabel":"Program","primaryAttrValue":"Program: LT-2026-204","secondaryAttrLabel":"Tier Code","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Rank Order","metricValue":"95.4% (392.50 units)","operationalSummary":"Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.","invariantRule":"Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.","crossSuiteRef":"programId -> ComLoyaltyProgram.id, optional ComPriceList.id","updatedAt":"2026-05-13 15:15","contactPhone":"+14155550118","status":"ACTIVE","moderationStage":"ACTIVE","version":4,"isDeleted":false,"programId":"Program — LT-2026-204","tierCode":"Tier Code — LT-2026-204","rankOrder":"Rank Order — LT-2026-204","minQualifyingPoints":"392.50","minQualifyingSpend":"Min Qualifying Spend — LT-2026-204","earnMultiplier":"Earn Multiplier — LT-2026-204","entryBonusPoints":"392.50","downgradeGraceDays":"Downgrade Grace Days — LT-2026-204","isHiddenInviteOnly":false,"perksJson":"Perks Json — LT-2026-204"},{"id":"00000000-0129-0002-0000-000000000005","recordCode":"LT-2026-205","title":"Customer Loyalty Loyalty Tier — Unit #5","name":"Customer Loyalty Loyalty Tier — Unit #5","modelTitle":"Loyalty Tier","ownerName":"Noah Kowalski (Specialist)","primaryAttrLabel":"Program","primaryAttrValue":"Program: LT-2026-205","secondaryAttrLabel":"Tier Code","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Rank Order","metricValue":"96.5% (440.00 units)","operationalSummary":"Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.","invariantRule":"Unique (programId, rankOrder); base tier (rankOrder = 1) must have minQualifyingPoints = 0.","crossSuiteRef":"programId -> ComLoyaltyProgram.id, optional ComPriceList.id","updatedAt":"2026-05-14 17:15","contactPhone":"+14155550119","status":"DRAFT","moderationStage":"DRAFT","version":5,"isDeleted":false,"programId":"Program — LT-2026-205","tierCode":"Tier Code — LT-2026-205","rankOrder":"Rank Order — LT-2026-205","minQualifyingPoints":"440.00","minQualifyingSpend":"Min Qualifying Spend — LT-2026-205","earnMultiplier":"Earn Multiplier — LT-2026-205","entryBonusPoints":"440.00","downgradeGraceDays":"Downgrade Grace Days — LT-2026-205","isHiddenInviteOnly":true,"perksJson":"Perks Json — LT-2026-205"}],"ComEarningRule":[{"id":"00000000-0129-0003-0000-000000000001","recordCode":"ER-2026-301","title":"Customer Loyalty Earning Rule — Unit #1","name":"Customer Loyalty Earning Rule — Unit #1","modelTitle":"Earning Rule","ownerName":"Sophia Laurent (Director)","primaryAttrLabel":"Program","primaryAttrValue":"Program: ER-2026-301","secondaryAttrLabel":"Rule Code","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Trigger Type","metricValue":"92.2% (375.00 units)","operationalSummary":"VERIFIED_REVIEW rules cannot include starRating conditions (FTC 16 CFR Part 465 star-neutral invariant).","invariantRule":"VERIFIED_REVIEW rules cannot include starRating conditions (FTC 16 CFR Part 465 star-neutral invariant).","crossSuiteRef":"programId -> ComLoyaltyProgram.id","updatedAt":"2026-05-10 09:15","contactPhone":"+14155550120","status":"ORDER_SPEND","moderationStage":"ORDER_SPEND","version":1,"isDeleted":false,"programId":"Program — ER-2026-301","ruleCode":"Rule Code — ER-2026-301","triggerType":"ORDER_SPEND","pointsPerCurrencyUnit":"375.00","fixedPointsGrant":"375.00","grantsQualifyingPoints":"375.00","pendingHoldDaysOverride":"Pending Hold Days Override — ER-2026-301","conditionsJson":"Conditions Json — ER-2026-301","validFrom":"Valid From — ER-2026-301","validTo":"Valid To — ER-2026-301","isActive":true},{"id":"00000000-0129-0003-0000-000000000002","recordCode":"ER-2026-302","title":"Customer Loyalty Earning Rule — Unit #2","name":"Customer Loyalty Earning Rule — Unit #2","modelTitle":"Earning Rule","ownerName":"Liam Chen (Systems Architect)","primaryAttrLabel":"Program","primaryAttrValue":"Program: ER-2026-302","secondaryAttrLabel":"Rule Code","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Trigger Type","metricValue":"93.3% (422.50 units)","operationalSummary":"VERIFIED_REVIEW rules cannot include starRating conditions (FTC 16 CFR Part 465 star-neutral invariant).","invariantRule":"VERIFIED_REVIEW rules cannot include starRating conditions (FTC 16 CFR Part 465 star-neutral invariant).","crossSuiteRef":"programId -> ComLoyaltyProgram.id","updatedAt":"2026-05-11 11:15","contactPhone":"+14155550121","status":"POS_PURCHASE","moderationStage":"POS_PURCHASE","version":2,"isDeleted":false,"programId":"Program — ER-2026-302","ruleCode":"Rule Code — ER-2026-302","triggerType":"POS_PURCHASE","pointsPerCurrencyUnit":"422.50","fixedPointsGrant":"422.50","grantsQualifyingPoints":"422.50","pendingHoldDaysOverride":"Pending Hold Days Override — ER-2026-302","conditionsJson":"Conditions Json — ER-2026-302","validFrom":"Valid From — ER-2026-302","validTo":"Valid To — ER-2026-302","isActive":false},{"id":"00000000-0129-0003-0000-000000000003","recordCode":"ER-2026-303","title":"Customer Loyalty Earning Rule — Unit #3","name":"Customer Loyalty Earning Rule — Unit #3","modelTitle":"Earning Rule","ownerName":"Amira Al-Mansoor (Compliance Lead)","primaryAttrLabel":"Program","primaryAttrValue":"Program: ER-2026-303","secondaryAttrLabel":"Rule Code","secondaryAttrValue":"Customer Loyalty Tier 3","metricLabel":"Trigger Type","metricValue":"94.4% (470.00 units)","operationalSummary":"VERIFIED_REVIEW rules cannot include starRating conditions (FTC 16 CFR Part 465 star-neutral invariant).","invariantRule":"VERIFIED_REVIEW rules cannot include starRating conditions (FTC 16 CFR Part 465 star-neutral invariant).","crossSuiteRef":"programId -> ComLoyaltyProgram.id","updatedAt":"2026-05-12 13:15","contactPhone":"+14155550122","status":"SUBSCRIPTION_MILESTONE","moderationStage":"SUBSCRIPTION_MILESTONE","version":3,"isDeleted":false,"programId":"Program — ER-2026-303","ruleCode":"Rule Code — ER-2026-303","triggerType":"SUBSCRIPTION_MILESTONE","pointsPerCurrencyUnit":"470.00","fixedPointsGrant":"470.00","grantsQualifyingPoints":"470.00","pendingHoldDaysOverride":"Pending Hold Days Override — ER-2026-303","conditionsJson":"Conditions Json — ER-2026-303","validFrom":"Valid From — ER-2026-303","validTo":"Valid To — ER-2026-303","isActive":true},{"id":"00000000-0129-0003-0000-000000000004","recordCode":"ER-2026-304","title":"Customer Loyalty Earning Rule — Unit #4","name":"Customer Loyalty Earning Rule — Unit #4","modelTitle":"Earning Rule","ownerName":"Noah Kowalski (Specialist)","primaryAttrLabel":"Program","primaryAttrValue":"Program: ER-2026-304","secondaryAttrLabel":"Rule Code","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Trigger Type","metricValue":"95.5% (517.50 units)","operationalSummary":"VERIFIED_REVIEW rules cannot include starRating conditions (FTC 16 CFR Part 465 star-neutral invariant).","invariantRule":"VERIFIED_REVIEW rules cannot include starRating conditions (FTC 16 CFR Part 465 star-neutral invariant).","crossSuiteRef":"programId -> ComLoyaltyProgram.id","updatedAt":"2026-05-13 15:15","contactPhone":"+14155550123","status":"VERIFIED_REVIEW","moderationStage":"VERIFIED_REVIEW","version":4,"isDeleted":false,"programId":"Program — ER-2026-304","ruleCode":"Rule Code — ER-2026-304","triggerType":"VERIFIED_REVIEW","pointsPerCurrencyUnit":"517.50","fixedPointsGrant":"517.50","grantsQualifyingPoints":"517.50","pendingHoldDaysOverride":"Pending Hold Days Override — ER-2026-304","conditionsJson":"Conditions Json — ER-2026-304","validFrom":"Valid From — ER-2026-304","validTo":"Valid To — ER-2026-304","isActive":false},{"id":"00000000-0129-0003-0000-000000000005","recordCode":"ER-2026-305","title":"Customer Loyalty Earning Rule — Unit #5","name":"Customer Loyalty Earning Rule — Unit #5","modelTitle":"Earning Rule","ownerName":"Elena Rostova (Principal Lead)","primaryAttrLabel":"Program","primaryAttrValue":"Program: ER-2026-305","secondaryAttrLabel":"Rule Code","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Trigger Type","metricValue":"96.6% (565.00 units)","operationalSummary":"VERIFIED_REVIEW rules cannot include starRating conditions (FTC 16 CFR Part 465 star-neutral invariant).","invariantRule":"VERIFIED_REVIEW rules cannot include starRating conditions (FTC 16 CFR Part 465 star-neutral invariant).","crossSuiteRef":"programId -> ComLoyaltyProgram.id","updatedAt":"2026-05-14 17:15","contactPhone":"+14155550124","status":"ACCOUNT_SIGNUP","moderationStage":"ACCOUNT_SIGNUP","version":5,"isDeleted":false,"programId":"Program — ER-2026-305","ruleCode":"Rule Code — ER-2026-305","triggerType":"ACCOUNT_SIGNUP","pointsPerCurrencyUnit":"565.00","fixedPointsGrant":"565.00","grantsQualifyingPoints":"565.00","pendingHoldDaysOverride":"Pending Hold Days Override — ER-2026-305","conditionsJson":"Conditions Json — ER-2026-305","validFrom":"Valid From — ER-2026-305","validTo":"Valid To — ER-2026-305","isActive":true}],"ComLoyaltyMember":[{"id":"00000000-0129-0004-0000-000000000001","recordCode":"LM-2026-401","title":"Customer Loyalty Loyalty Member — Unit #1","name":"Customer Loyalty Loyalty Member — Unit #1","modelTitle":"Loyalty Member","ownerName":"Liam Chen (Systems Architect)","primaryAttrLabel":"Member Number","primaryAttrValue":"Member Number: LM-2026-401","secondaryAttrLabel":"Program","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Contact","metricValue":"92.3% (500.00 units)","operationalSummary":"availablePoints >= 0 (except explicit negative clawback debt flag when configured), reservedPoints >= 0, ","invariantRule":"availablePoints >= 0 (except explicit negative clawback debt flag when configured), reservedPoints >= 0, pendingPoints >","crossSuiteRef":"1-to-1 (programId, contactId) -> CrmContact.id; pooledAccountId -> CrmAccount.id","updatedAt":"2026-05-10 09:15","contactPhone":"+14155550125","status":"ACTIVE","moderationStage":"ACTIVE","version":1,"isDeleted":false,"memberNumber":"Member Number — LM-2026-401","programId":"Program — LM-2026-401","contactId":"Contact — LM-2026-401","pooledAccountId":"Pooled Account — LM-2026-401","currentTierId":"Current Tier — LM-2026-401","posPassBarcode":"Pos Pass Barcode — LM-2026-401","mobilePhone":"Mobile Phone — LM-2026-401","availablePoints":"500.00","reservedPoints":"500.00","pendingPoints":"500.00","qualifyingTierPoints":"500.00","lifetimeEarnedPoints":"500.00","lifetimeRedeemedPoints":"500.00","lastActivityAt":"Last Activity At — LM-2026-401","nextExpirationAt":"Next Expiration At — LM-2026-401","memberStatus":"ACTIVE"},{"id":"00000000-0129-0004-0000-000000000002","recordCode":"LM-2026-402","title":"Customer Loyalty Loyalty Member — Unit #2","name":"Customer Loyalty Loyalty Member — Unit #2","modelTitle":"Loyalty Member","ownerName":"Amira Al-Mansoor (Compliance Lead)","primaryAttrLabel":"Member Number","primaryAttrValue":"Member Number: LM-2026-402","secondaryAttrLabel":"Program","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Contact","metricValue":"93.4% (547.50 units)","operationalSummary":"availablePoints >= 0 (except explicit negative clawback debt flag when configured), reservedPoints >= 0, ","invariantRule":"availablePoints >= 0 (except explicit negative clawback debt flag when configured), reservedPoints >= 0, pendingPoints >","crossSuiteRef":"1-to-1 (programId, contactId) -> CrmContact.id; pooledAccountId -> CrmAccount.id","updatedAt":"2026-05-11 11:15","contactPhone":"+14155550126","status":"SUSPENDED_FRAUD","moderationStage":"SUSPENDED_FRAUD","version":2,"isDeleted":false,"memberNumber":"Member Number — LM-2026-402","programId":"Program — LM-2026-402","contactId":"Contact — LM-2026-402","pooledAccountId":"Pooled Account — LM-2026-402","currentTierId":"Current Tier — LM-2026-402","posPassBarcode":"Pos Pass Barcode — LM-2026-402","mobilePhone":"Mobile Phone — LM-2026-402","availablePoints":"547.50","reservedPoints":"547.50","pendingPoints":"547.50","qualifyingTierPoints":"547.50","lifetimeEarnedPoints":"547.50","lifetimeRedeemedPoints":"547.50","lastActivityAt":"Last Activity At — LM-2026-402","nextExpirationAt":"Next Expiration At — LM-2026-402","memberStatus":"SUSPENDED_FRAUD"},{"id":"00000000-0129-0004-0000-000000000003","recordCode":"LM-2026-403","title":"Customer Loyalty Loyalty Member — Unit #3","name":"Customer Loyalty Loyalty Member — Unit #3","modelTitle":"Loyalty Member","ownerName":"Noah Kowalski (Specialist)","primaryAttrLabel":"Member Number","primaryAttrValue":"Member Number: LM-2026-403","secondaryAttrLabel":"Program","secondaryAttrValue":"Customer Loyalty Tier 3","metricLabel":"Contact","metricValue":"94.5% (595.00 units)","operationalSummary":"availablePoints >= 0 (except explicit negative clawback debt flag when configured), reservedPoints >= 0, ","invariantRule":"availablePoints >= 0 (except explicit negative clawback debt flag when configured), reservedPoints >= 0, pendingPoints >","crossSuiteRef":"1-to-1 (programId, contactId) -> CrmContact.id; pooledAccountId -> CrmAccount.id","updatedAt":"2026-05-12 13:15","contactPhone":"+14155550127","status":"OPTED_OUT","moderationStage":"OPTED_OUT","version":3,"isDeleted":false,"memberNumber":"Member Number — LM-2026-403","programId":"Program — LM-2026-403","contactId":"Contact — LM-2026-403","pooledAccountId":"Pooled Account — LM-2026-403","currentTierId":"Current Tier — LM-2026-403","posPassBarcode":"Pos Pass Barcode — LM-2026-403","mobilePhone":"Mobile Phone — LM-2026-403","availablePoints":"595.00","reservedPoints":"595.00","pendingPoints":"595.00","qualifyingTierPoints":"595.00","lifetimeEarnedPoints":"595.00","lifetimeRedeemedPoints":"595.00","lastActivityAt":"Last Activity At — LM-2026-403","nextExpirationAt":"Next Expiration At — LM-2026-403","memberStatus":"OPTED_OUT"},{"id":"00000000-0129-0004-0000-000000000004","recordCode":"LM-2026-404","title":"Customer Loyalty Loyalty Member — Unit #4","name":"Customer Loyalty Loyalty Member — Unit #4","modelTitle":"Loyalty Member","ownerName":"Elena Rostova (Principal Lead)","primaryAttrLabel":"Member Number","primaryAttrValue":"Member Number: LM-2026-404","secondaryAttrLabel":"Program","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Contact","metricValue":"95.6% (642.50 units)","operationalSummary":"availablePoints >= 0 (except explicit negative clawback debt flag when configured), reservedPoints >= 0, ","invariantRule":"availablePoints >= 0 (except explicit negative clawback debt flag when configured), reservedPoints >= 0, pendingPoints >","crossSuiteRef":"1-to-1 (programId, contactId) -> CrmContact.id; pooledAccountId -> CrmAccount.id","updatedAt":"2026-05-13 15:15","contactPhone":"+14155550128","status":"ACTIVE","moderationStage":"ACTIVE","version":4,"isDeleted":false,"memberNumber":"Member Number — LM-2026-404","programId":"Program — LM-2026-404","contactId":"Contact — LM-2026-404","pooledAccountId":"Pooled Account — LM-2026-404","currentTierId":"Current Tier — LM-2026-404","posPassBarcode":"Pos Pass Barcode — LM-2026-404","mobilePhone":"Mobile Phone — LM-2026-404","availablePoints":"642.50","reservedPoints":"642.50","pendingPoints":"642.50","qualifyingTierPoints":"642.50","lifetimeEarnedPoints":"642.50","lifetimeRedeemedPoints":"642.50","lastActivityAt":"Last Activity At — LM-2026-404","nextExpirationAt":"Next Expiration At — LM-2026-404","memberStatus":"ACTIVE"},{"id":"00000000-0129-0004-0000-000000000005","recordCode":"LM-2026-405","title":"Customer Loyalty Loyalty Member — Unit #5","name":"Customer Loyalty Loyalty Member — Unit #5","modelTitle":"Loyalty Member","ownerName":"Marcus Vance (Senior Operations)","primaryAttrLabel":"Member Number","primaryAttrValue":"Member Number: LM-2026-405","secondaryAttrLabel":"Program","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Contact","metricValue":"96.7% (690.00 units)","operationalSummary":"availablePoints >= 0 (except explicit negative clawback debt flag when configured), reservedPoints >= 0, ","invariantRule":"availablePoints >= 0 (except explicit negative clawback debt flag when configured), reservedPoints >= 0, pendingPoints >","crossSuiteRef":"1-to-1 (programId, contactId) -> CrmContact.id; pooledAccountId -> CrmAccount.id","updatedAt":"2026-05-14 17:15","contactPhone":"+14155550129","status":"SUSPENDED_FRAUD","moderationStage":"SUSPENDED_FRAUD","version":5,"isDeleted":false,"memberNumber":"Member Number — LM-2026-405","programId":"Program — LM-2026-405","contactId":"Contact — LM-2026-405","pooledAccountId":"Pooled Account — LM-2026-405","currentTierId":"Current Tier — LM-2026-405","posPassBarcode":"Pos Pass Barcode — LM-2026-405","mobilePhone":"Mobile Phone — LM-2026-405","availablePoints":"690.00","reservedPoints":"690.00","pendingPoints":"690.00","qualifyingTierPoints":"690.00","lifetimeEarnedPoints":"690.00","lifetimeRedeemedPoints":"690.00","lastActivityAt":"Last Activity At — LM-2026-405","nextExpirationAt":"Next Expiration At — LM-2026-405","memberStatus":"SUSPENDED_FRAUD"}],"ComLoyaltyTransaction":[{"id":"00000000-0129-0005-0000-000000000001","recordCode":"LT-2026-501","title":"Customer Loyalty Loyalty Transaction — Unit #1","name":"Customer Loyalty Loyalty Transaction — Unit #1","modelTitle":"Loyalty Transaction","ownerName":"Amira Al-Mansoor (Compliance Lead)","primaryAttrLabel":"Txn Number","primaryAttrValue":"Txn Number: LT-2026-501","secondaryAttrLabel":"Member","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Txn Type","metricValue":"92.4% (625.00 units)","operationalSummary":"Strictly append-only immutable financial sub-ledger; reversals always append compensating entries rather ","invariantRule":"Strictly append-only immutable financial sub-ledger; reversals always append compensating entries rather than mutating h","crossSuiteRef":"memberId -> ComLoyaltyMember.id; sourceEntityId -> OpsCustomerOrder / ComPosTran","updatedAt":"2026-05-10 09:15","contactPhone":"+14155550130","status":"EARN_PENDING","moderationStage":"EARN_PENDING","version":1,"isDeleted":false,"txnNumber":"Txn Number — LT-2026-501","memberId":"Member — LT-2026-501","txnType":"EARN_PENDING","pointsDelta":"625.00","qualifyingPointsDelta":"625.00","remainingLotPoints":"625.00","unlockAt":"Unlock At — LT-2026-501","lotExpiresAt":"Lot Expires At — LT-2026-501","unitPointSspValue":"625.00","currencyCode":"Currency Code — LT-2026-501","sourceEntityType":"Source Entity Type — LT-2026-501","sourceEntityId":"Source Entity — LT-2026-501","approvedWorkItemId":"Approved Work Item — LT-2026-501","auditReason":"Audit Reason — LT-2026-501","occurredAt":"Occurred At — LT-2026-501"},{"id":"00000000-0129-0005-0000-000000000002","recordCode":"LT-2026-502","title":"Customer Loyalty Loyalty Transaction — Unit #2","name":"Customer Loyalty Loyalty Transaction — Unit #2","modelTitle":"Loyalty Transaction","ownerName":"Noah Kowalski (Specialist)","primaryAttrLabel":"Txn Number","primaryAttrValue":"Txn Number: LT-2026-502","secondaryAttrLabel":"Member","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Txn Type","metricValue":"93.5% (672.50 units)","operationalSummary":"Strictly append-only immutable financial sub-ledger; reversals always append compensating entries rather ","invariantRule":"Strictly append-only immutable financial sub-ledger; reversals always append compensating entries rather than mutating h","crossSuiteRef":"memberId -> ComLoyaltyMember.id; sourceEntityId -> OpsCustomerOrder / ComPosTran","updatedAt":"2026-05-11 11:15","contactPhone":"+14155550131","status":"PROMOTE_AVAILABLE","moderationStage":"PROMOTE_AVAILABLE","version":2,"isDeleted":false,"txnNumber":"Txn Number — LT-2026-502","memberId":"Member — LT-2026-502","txnType":"PROMOTE_AVAILABLE","pointsDelta":"672.50","qualifyingPointsDelta":"672.50","remainingLotPoints":"672.50","unlockAt":"Unlock At — LT-2026-502","lotExpiresAt":"Lot Expires At — LT-2026-502","unitPointSspValue":"672.50","currencyCode":"Currency Code — LT-2026-502","sourceEntityType":"Source Entity Type — LT-2026-502","sourceEntityId":"Source Entity — LT-2026-502","approvedWorkItemId":"Approved Work Item — LT-2026-502","auditReason":"Audit Reason — LT-2026-502","occurredAt":"Occurred At — LT-2026-502"},{"id":"00000000-0129-0005-0000-000000000003","recordCode":"LT-2026-503","title":"Customer Loyalty Loyalty Transaction — Unit #3","name":"Customer Loyalty Loyalty Transaction — Unit #3","modelTitle":"Loyalty Transaction","ownerName":"Elena Rostova (Principal Lead)","primaryAttrLabel":"Txn Number","primaryAttrValue":"Txn Number: LT-2026-503","secondaryAttrLabel":"Member","secondaryAttrValue":"Customer Loyalty Tier 3","metricLabel":"Txn Type","metricValue":"94.6% (720.00 units)","operationalSummary":"Strictly append-only immutable financial sub-ledger; reversals always append compensating entries rather ","invariantRule":"Strictly append-only immutable financial sub-ledger; reversals always append compensating entries rather than mutating h","crossSuiteRef":"memberId -> ComLoyaltyMember.id; sourceEntityId -> OpsCustomerOrder / ComPosTran","updatedAt":"2026-05-12 13:15","contactPhone":"+14155550132","status":"CANCEL_PENDING","moderationStage":"CANCEL_PENDING","version":3,"isDeleted":false,"txnNumber":"Txn Number — LT-2026-503","memberId":"Member — LT-2026-503","txnType":"CANCEL_PENDING","pointsDelta":"720.00","qualifyingPointsDelta":"720.00","remainingLotPoints":"720.00","unlockAt":"Unlock At — LT-2026-503","lotExpiresAt":"Lot Expires At — LT-2026-503","unitPointSspValue":"720.00","currencyCode":"Currency Code — LT-2026-503","sourceEntityType":"Source Entity Type — LT-2026-503","sourceEntityId":"Source Entity — LT-2026-503","approvedWorkItemId":"Approved Work Item — LT-2026-503","auditReason":"Audit Reason — LT-2026-503","occurredAt":"Occurred At — LT-2026-503"},{"id":"00000000-0129-0005-0000-000000000004","recordCode":"LT-2026-504","title":"Customer Loyalty Loyalty Transaction — Unit #4","name":"Customer Loyalty Loyalty Transaction — Unit #4","modelTitle":"Loyalty Transaction","ownerName":"Marcus Vance (Senior Operations)","primaryAttrLabel":"Txn Number","primaryAttrValue":"Txn Number: LT-2026-504","secondaryAttrLabel":"Member","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Txn Type","metricValue":"95.7% (767.50 units)","operationalSummary":"Strictly append-only immutable financial sub-ledger; reversals always append compensating entries rather ","invariantRule":"Strictly append-only immutable financial sub-ledger; reversals always append compensating entries rather than mutating h","crossSuiteRef":"memberId -> ComLoyaltyMember.id; sourceEntityId -> OpsCustomerOrder / ComPosTran","updatedAt":"2026-05-13 15:15","contactPhone":"+14155550133","status":"RESERVE_LOCK","moderationStage":"RESERVE_LOCK","version":4,"isDeleted":false,"txnNumber":"Txn Number — LT-2026-504","memberId":"Member — LT-2026-504","txnType":"RESERVE_LOCK","pointsDelta":"767.50","qualifyingPointsDelta":"767.50","remainingLotPoints":"767.50","unlockAt":"Unlock At — LT-2026-504","lotExpiresAt":"Lot Expires At — LT-2026-504","unitPointSspValue":"767.50","currencyCode":"Currency Code — LT-2026-504","sourceEntityType":"Source Entity Type — LT-2026-504","sourceEntityId":"Source Entity — LT-2026-504","approvedWorkItemId":"Approved Work Item — LT-2026-504","auditReason":"Audit Reason — LT-2026-504","occurredAt":"Occurred At — LT-2026-504"},{"id":"00000000-0129-0005-0000-000000000005","recordCode":"LT-2026-505","title":"Customer Loyalty Loyalty Transaction — Unit #5","name":"Customer Loyalty Loyalty Transaction — Unit #5","modelTitle":"Loyalty Transaction","ownerName":"Sophia Laurent (Director)","primaryAttrLabel":"Txn Number","primaryAttrValue":"Txn Number: LT-2026-505","secondaryAttrLabel":"Member","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Txn Type","metricValue":"96.8% (815.00 units)","operationalSummary":"Strictly append-only immutable financial sub-ledger; reversals always append compensating entries rather ","invariantRule":"Strictly append-only immutable financial sub-ledger; reversals always append compensating entries rather than mutating h","crossSuiteRef":"memberId -> ComLoyaltyMember.id; sourceEntityId -> OpsCustomerOrder / ComPosTran","updatedAt":"2026-05-14 17:15","contactPhone":"+14155550134","status":"RESERVE_RELEASE","moderationStage":"RESERVE_RELEASE","version":5,"isDeleted":false,"txnNumber":"Txn Number — LT-2026-505","memberId":"Member — LT-2026-505","txnType":"RESERVE_RELEASE","pointsDelta":"815.00","qualifyingPointsDelta":"815.00","remainingLotPoints":"815.00","unlockAt":"Unlock At — LT-2026-505","lotExpiresAt":"Lot Expires At — LT-2026-505","unitPointSspValue":"815.00","currencyCode":"Currency Code — LT-2026-505","sourceEntityType":"Source Entity Type — LT-2026-505","sourceEntityId":"Source Entity — LT-2026-505","approvedWorkItemId":"Approved Work Item — LT-2026-505","auditReason":"Audit Reason — LT-2026-505","occurredAt":"Occurred At — LT-2026-505"}],"ComRewardOffer":[{"id":"00000000-0129-0006-0000-000000000001","recordCode":"RO-2026-601","title":"Customer Loyalty Reward Offer — Unit #1","name":"Customer Loyalty Reward Offer — Unit #1","modelTitle":"Reward Offer","ownerName":"Noah Kowalski (Specialist)","primaryAttrLabel":"Program","primaryAttrValue":"Program: RO-2026-601","secondaryAttrLabel":"Reward Code","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Reward Type","metricValue":"92.5% (750.00 units)","operationalSummary":"pointsCost > 0; CART_SLIDER enforces maxCartDiscountPct <= 100.","invariantRule":"pointsCost > 0; CART_SLIDER enforces maxCartDiscountPct <= 100.","crossSuiteRef":"programId -> ComLoyaltyProgram.id, freeVariantId -> ComVariant.id, minRequiredTi","updatedAt":"2026-05-10 09:15","contactPhone":"+14155550135","status":"FIXED_DISCOUNT","moderationStage":"FIXED_DISCOUNT","version":1,"isDeleted":false,"programId":"Program — RO-2026-601","rewardCode":"Reward Code — RO-2026-601","rewardType":"FIXED_DISCOUNT","pointsCost":"750.00","sliderPointsPerUnit":"750.00","discountValue":true,"maxCartDiscountPct":true,"minCartSubtotal":"Min Cart Subtotal — RO-2026-601","freeVariantId":"Free Variant — RO-2026-601","minRequiredTierId":true,"allowPosRedemption":"Allow Pos Redemption — RO-2026-601","isStackableWithPromos":true,"isActive":true},{"id":"00000000-0129-0006-0000-000000000002","recordCode":"RO-2026-602","title":"Customer Loyalty Reward Offer — Unit #2","name":"Customer Loyalty Reward Offer — Unit #2","modelTitle":"Reward Offer","ownerName":"Elena Rostova (Principal Lead)","primaryAttrLabel":"Program","primaryAttrValue":"Program: RO-2026-602","secondaryAttrLabel":"Reward Code","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Reward Type","metricValue":"93.6% (797.50 units)","operationalSummary":"pointsCost > 0; CART_SLIDER enforces maxCartDiscountPct <= 100.","invariantRule":"pointsCost > 0; CART_SLIDER enforces maxCartDiscountPct <= 100.","crossSuiteRef":"programId -> ComLoyaltyProgram.id, freeVariantId -> ComVariant.id, minRequiredTi","updatedAt":"2026-05-11 11:15","contactPhone":"+14155550136","status":"CART_SLIDER","moderationStage":"CART_SLIDER","version":2,"isDeleted":false,"programId":"Program — RO-2026-602","rewardCode":"Reward Code — RO-2026-602","rewardType":"CART_SLIDER","pointsCost":"797.50","sliderPointsPerUnit":"797.50","discountValue":false,"maxCartDiscountPct":false,"minCartSubtotal":"Min Cart Subtotal — RO-2026-602","freeVariantId":"Free Variant — RO-2026-602","minRequiredTierId":false,"allowPosRedemption":"Allow Pos Redemption — RO-2026-602","isStackableWithPromos":false,"isActive":false},{"id":"00000000-0129-0006-0000-000000000003","recordCode":"RO-2026-603","title":"Customer Loyalty Reward Offer — Unit #3","name":"Customer Loyalty Reward Offer — Unit #3","modelTitle":"Reward Offer","ownerName":"Marcus Vance (Senior Operations)","primaryAttrLabel":"Program","primaryAttrValue":"Program: RO-2026-603","secondaryAttrLabel":"Reward Code","secondaryAttrValue":"Customer Loyalty Tier 3","metricLabel":"Reward Type","metricValue":"94.7% (845.00 units)","operationalSummary":"pointsCost > 0; CART_SLIDER enforces maxCartDiscountPct <= 100.","invariantRule":"pointsCost > 0; CART_SLIDER enforces maxCartDiscountPct <= 100.","crossSuiteRef":"programId -> ComLoyaltyProgram.id, freeVariantId -> ComVariant.id, minRequiredTi","updatedAt":"2026-05-12 13:15","contactPhone":"+14155550137","status":"PERCENTAGE_OFF","moderationStage":"PERCENTAGE_OFF","version":3,"isDeleted":false,"programId":"Program — RO-2026-603","rewardCode":"Reward Code — RO-2026-603","rewardType":"PERCENTAGE_OFF","pointsCost":"845.00","sliderPointsPerUnit":"845.00","discountValue":true,"maxCartDiscountPct":true,"minCartSubtotal":"Min Cart Subtotal — RO-2026-603","freeVariantId":"Free Variant — RO-2026-603","minRequiredTierId":true,"allowPosRedemption":"Allow Pos Redemption — RO-2026-603","isStackableWithPromos":true,"isActive":true},{"id":"00000000-0129-0006-0000-000000000004","recordCode":"RO-2026-604","title":"Customer Loyalty Reward Offer — Unit #4","name":"Customer Loyalty Reward Offer — Unit #4","modelTitle":"Reward Offer","ownerName":"Sophia Laurent (Director)","primaryAttrLabel":"Program","primaryAttrValue":"Program: RO-2026-604","secondaryAttrLabel":"Reward Code","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Reward Type","metricValue":"95.8% (892.50 units)","operationalSummary":"pointsCost > 0; CART_SLIDER enforces maxCartDiscountPct <= 100.","invariantRule":"pointsCost > 0; CART_SLIDER enforces maxCartDiscountPct <= 100.","crossSuiteRef":"programId -> ComLoyaltyProgram.id, freeVariantId -> ComVariant.id, minRequiredTi","updatedAt":"2026-05-13 15:15","contactPhone":"+14155550138","status":"FREE_SHIPPING","moderationStage":"FREE_SHIPPING","version":4,"isDeleted":false,"programId":"Program — RO-2026-604","rewardCode":"Reward Code — RO-2026-604","rewardType":"FREE_SHIPPING","pointsCost":"892.50","sliderPointsPerUnit":"892.50","discountValue":false,"maxCartDiscountPct":false,"minCartSubtotal":"Min Cart Subtotal — RO-2026-604","freeVariantId":"Free Variant — RO-2026-604","minRequiredTierId":false,"allowPosRedemption":"Allow Pos Redemption — RO-2026-604","isStackableWithPromos":false,"isActive":false},{"id":"00000000-0129-0006-0000-000000000005","recordCode":"RO-2026-605","title":"Customer Loyalty Reward Offer — Unit #5","name":"Customer Loyalty Reward Offer — Unit #5","modelTitle":"Reward Offer","ownerName":"Liam Chen (Systems Architect)","primaryAttrLabel":"Program","primaryAttrValue":"Program: RO-2026-605","secondaryAttrLabel":"Reward Code","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Reward Type","metricValue":"96.0% (940.00 units)","operationalSummary":"pointsCost > 0; CART_SLIDER enforces maxCartDiscountPct <= 100.","invariantRule":"pointsCost > 0; CART_SLIDER enforces maxCartDiscountPct <= 100.","crossSuiteRef":"programId -> ComLoyaltyProgram.id, freeVariantId -> ComVariant.id, minRequiredTi","updatedAt":"2026-05-14 17:15","contactPhone":"+14155550139","status":"FREE_PRODUCT_VARIANT","moderationStage":"FREE_PRODUCT_VARIANT","version":5,"isDeleted":false,"programId":"Program — RO-2026-605","rewardCode":"Reward Code — RO-2026-605","rewardType":"FREE_PRODUCT_VARIANT","pointsCost":"940.00","sliderPointsPerUnit":"940.00","discountValue":true,"maxCartDiscountPct":true,"minCartSubtotal":"Min Cart Subtotal — RO-2026-605","freeVariantId":"Free Variant — RO-2026-605","minRequiredTierId":true,"allowPosRedemption":"Allow Pos Redemption — RO-2026-605","isStackableWithPromos":true,"isActive":true}],"ComRewardRedemption":[{"id":"00000000-0129-0007-0000-000000000001","recordCode":"RR-2026-701","title":"Customer Loyalty Reward Redemption — Unit #1","name":"Customer Loyalty Reward Redemption — Unit #1","modelTitle":"Reward Redemption","ownerName":"Elena Rostova (Principal Lead)","primaryAttrLabel":"Redemption Code","primaryAttrValue":"Redemption Code: RR-2026-701","secondaryAttrLabel":"Member","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Reward Offer","metricValue":"92.6% (875.00 units)","operationalSummary":"Atomic lock moves pointsLocked from availablePoints to reservedPoints; auto-releases back to availablePoi","invariantRule":"Atomic lock moves pointsLocked from availablePoints to reservedPoints; auto-releases back to availablePoints if uncommit","crossSuiteRef":"memberId -> ComLoyaltyMember.id, rewardOfferId -> ComRewardOffer.id, customerOrd","updatedAt":"2026-05-10 09:15","contactPhone":"+14155550140","status":"RESERVED","moderationStage":"RESERVED","version":1,"isDeleted":false,"redemptionCode":"Redemption Code — RR-2026-701","memberId":"Member — RR-2026-701","rewardOfferId":"Reward Offer — RR-2026-701","channel":"ECOMMERCE_CART","cartOrPosSessionId":"Cart Or Pos Session — RR-2026-701","customerOrderId":"Customer Order — RR-2026-701","pointsLocked":"875.00","monetaryDiscountGranted":true,"currencyCode":"Currency Code — RR-2026-701","reservationExpiresAt":"Reservation Expires At — RR-2026-701"},{"id":"00000000-0129-0007-0000-000000000002","recordCode":"RR-2026-702","title":"Customer Loyalty Reward Redemption — Unit #2","name":"Customer Loyalty Reward Redemption — Unit #2","modelTitle":"Reward Redemption","ownerName":"Marcus Vance (Senior Operations)","primaryAttrLabel":"Redemption Code","primaryAttrValue":"Redemption Code: RR-2026-702","secondaryAttrLabel":"Member","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Reward Offer","metricValue":"93.7% (922.50 units)","operationalSummary":"Atomic lock moves pointsLocked from availablePoints to reservedPoints; auto-releases back to availablePoi","invariantRule":"Atomic lock moves pointsLocked from availablePoints to reservedPoints; auto-releases back to availablePoints if uncommit","crossSuiteRef":"memberId -> ComLoyaltyMember.id, rewardOfferId -> ComRewardOffer.id, customerOrd","updatedAt":"2026-05-11 11:15","contactPhone":"+14155550141","status":"COMMITTED","moderationStage":"COMMITTED","version":2,"isDeleted":false,"redemptionCode":"Redemption Code — RR-2026-702","memberId":"Member — RR-2026-702","rewardOfferId":"Reward Offer — RR-2026-702","channel":"POS_REGISTER","cartOrPosSessionId":"Cart Or Pos Session — RR-2026-702","customerOrderId":"Customer Order — RR-2026-702","pointsLocked":"922.50","monetaryDiscountGranted":false,"currencyCode":"Currency Code — RR-2026-702","reservationExpiresAt":"Reservation Expires At — RR-2026-702"},{"id":"00000000-0129-0007-0000-000000000003","recordCode":"RR-2026-703","title":"Customer Loyalty Reward Redemption — Unit #3","name":"Customer Loyalty Reward Redemption — Unit #3","modelTitle":"Reward Redemption","ownerName":"Sophia Laurent (Director)","primaryAttrLabel":"Redemption Code","primaryAttrValue":"Redemption Code: RR-2026-703","secondaryAttrLabel":"Member","secondaryAttrValue":"Customer Loyalty Tier 3","metricLabel":"Reward Offer","metricValue":"94.8% (970.00 units)","operationalSummary":"Atomic lock moves pointsLocked from availablePoints to reservedPoints; auto-releases back to availablePoi","invariantRule":"Atomic lock moves pointsLocked from availablePoints to reservedPoints; auto-releases back to availablePoints if uncommit","crossSuiteRef":"memberId -> ComLoyaltyMember.id, rewardOfferId -> ComRewardOffer.id, customerOrd","updatedAt":"2026-05-12 13:15","contactPhone":"+14155550142","status":"EXPIRED_RELEASED","moderationStage":"EXPIRED_RELEASED","version":3,"isDeleted":false,"redemptionCode":"Redemption Code — RR-2026-703","memberId":"Member — RR-2026-703","rewardOfferId":"Reward Offer — RR-2026-703","channel":"ECOMMERCE_CART","cartOrPosSessionId":"Cart Or Pos Session — RR-2026-703","customerOrderId":"Customer Order — RR-2026-703","pointsLocked":"970.00","monetaryDiscountGranted":true,"currencyCode":"Currency Code — RR-2026-703","reservationExpiresAt":"Reservation Expires At — RR-2026-703"},{"id":"00000000-0129-0007-0000-000000000004","recordCode":"RR-2026-704","title":"Customer Loyalty Reward Redemption — Unit #4","name":"Customer Loyalty Reward Redemption — Unit #4","modelTitle":"Reward Redemption","ownerName":"Liam Chen (Systems Architect)","primaryAttrLabel":"Redemption Code","primaryAttrValue":"Redemption Code: RR-2026-704","secondaryAttrLabel":"Member","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Reward Offer","metricValue":"95.0% (1017.50 units)","operationalSummary":"Atomic lock moves pointsLocked from availablePoints to reservedPoints; auto-releases back to availablePoi","invariantRule":"Atomic lock moves pointsLocked from availablePoints to reservedPoints; auto-releases back to availablePoints if uncommit","crossSuiteRef":"memberId -> ComLoyaltyMember.id, rewardOfferId -> ComRewardOffer.id, customerOrd","updatedAt":"2026-05-13 15:15","contactPhone":"+14155550143","status":"RESTORED_ON_RETURN","moderationStage":"RESTORED_ON_RETURN","version":4,"isDeleted":false,"redemptionCode":"Redemption Code — RR-2026-704","memberId":"Member — RR-2026-704","rewardOfferId":"Reward Offer — RR-2026-704","channel":"POS_REGISTER","cartOrPosSessionId":"Cart Or Pos Session — RR-2026-704","customerOrderId":"Customer Order — RR-2026-704","pointsLocked":"1017.50","monetaryDiscountGranted":false,"currencyCode":"Currency Code — RR-2026-704","reservationExpiresAt":"Reservation Expires At — RR-2026-704"},{"id":"00000000-0129-0007-0000-000000000005","recordCode":"RR-2026-705","title":"Customer Loyalty Reward Redemption — Unit #5","name":"Customer Loyalty Reward Redemption — Unit #5","modelTitle":"Reward Redemption","ownerName":"Amira Al-Mansoor (Compliance Lead)","primaryAttrLabel":"Redemption Code","primaryAttrValue":"Redemption Code: RR-2026-705","secondaryAttrLabel":"Member","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Reward Offer","metricValue":"96.1% (1065.00 units)","operationalSummary":"Atomic lock moves pointsLocked from availablePoints to reservedPoints; auto-releases back to availablePoi","invariantRule":"Atomic lock moves pointsLocked from availablePoints to reservedPoints; auto-releases back to availablePoints if uncommit","crossSuiteRef":"memberId -> ComLoyaltyMember.id, rewardOfferId -> ComRewardOffer.id, customerOrd","updatedAt":"2026-05-14 17:15","contactPhone":"+14155550144","status":"RESERVED","moderationStage":"RESERVED","version":5,"isDeleted":false,"redemptionCode":"Redemption Code — RR-2026-705","memberId":"Member — RR-2026-705","rewardOfferId":"Reward Offer — RR-2026-705","channel":"ECOMMERCE_CART","cartOrPosSessionId":"Cart Or Pos Session — RR-2026-705","customerOrderId":"Customer Order — RR-2026-705","pointsLocked":"1065.00","monetaryDiscountGranted":true,"currencyCode":"Currency Code — RR-2026-705","reservationExpiresAt":"Reservation Expires At — RR-2026-705"}],"ComReferralInvite":[{"id":"00000000-0129-0008-0000-000000000001","recordCode":"RI-2026-801","title":"Customer Loyalty Referral Invite — Unit #1","name":"Customer Loyalty Referral Invite — Unit #1","modelTitle":"Referral Invite","ownerName":"Marcus Vance (Senior Operations)","primaryAttrLabel":"Advocate Member","primaryAttrValue":"Advocate Member: RI-2026-801","secondaryAttrLabel":"Referral Code","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Friend Email Normalized","metricValue":"92.7% (1000.00 units)","operationalSummary":"Self-referral (advocate.contactId == friendContactId or normalized email/household match) deterministical","invariantRule":"Self-referral (advocate.contactId == friendContactId or normalized email/household match) deterministically forces QUARA","crossSuiteRef":"advocateMemberId -> ComLoyaltyMember.id, qualifyingOrderId -> OpsCustomerOrder.i","updatedAt":"2026-05-10 09:15","contactPhone":"+14155550145","status":"DRAFT","moderationStage":"DRAFT","version":1,"isDeleted":false,"advocateMemberId":"Advocate Member — RI-2026-801","referralCode":"Referral Code — RI-2026-801","friendEmailNormalized":"Friend Email Normalized — RI-2026-801","friendContactId":"Friend Contact — RI-2026-801","qualifyingOrderId":"Qualifying Order — RI-2026-801","fraudSignalsJson":"Fraud Signals Json — RI-2026-801","snapshotRef":"Snapshot Ref — RI-2026-801","programId":"Program — RI-2026-801","periodEndDate":"Period End Date — RI-2026-801","unredeemedPointsTotal":"1000.00","estimatedBreakagePct":"Estimated Breakage Pct — RI-2026-801","grossDeferredLiability":"Gross Deferred Liability — RI-2026-801","breakageRecognizedAmount":"1000.00","netClosingLiability":"Net Closing Liability — RI-2026-801","currencyCode":"Currency Code — RI-2026-801","journalEntryId":"Journal Entry — RI-2026-801"},{"id":"00000000-0129-0008-0000-000000000002","recordCode":"RI-2026-802","title":"Customer Loyalty Referral Invite — Unit #2","name":"Customer Loyalty Referral Invite — Unit #2","modelTitle":"Referral Invite","ownerName":"Sophia Laurent (Director)","primaryAttrLabel":"Advocate Member","primaryAttrValue":"Advocate Member: RI-2026-802","secondaryAttrLabel":"Referral Code","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Friend Email Normalized","metricValue":"93.8% (1047.50 units)","operationalSummary":"Self-referral (advocate.contactId == friendContactId or normalized email/household match) deterministical","invariantRule":"Self-referral (advocate.contactId == friendContactId or normalized email/household match) deterministically forces QUARA","crossSuiteRef":"advocateMemberId -> ComLoyaltyMember.id, qualifyingOrderId -> OpsCustomerOrder.i","updatedAt":"2026-05-11 11:15","contactPhone":"+14155550146","status":"POSTED_GL","moderationStage":"POSTED_GL","version":2,"isDeleted":false,"advocateMemberId":"Advocate Member — RI-2026-802","referralCode":"Referral Code — RI-2026-802","friendEmailNormalized":"Friend Email Normalized — RI-2026-802","friendContactId":"Friend Contact — RI-2026-802","qualifyingOrderId":"Qualifying Order — RI-2026-802","fraudSignalsJson":"Fraud Signals Json — RI-2026-802","snapshotRef":"Snapshot Ref — RI-2026-802","programId":"Program — RI-2026-802","periodEndDate":"Period End Date — RI-2026-802","unredeemedPointsTotal":"1047.50","estimatedBreakagePct":"Estimated Breakage Pct — RI-2026-802","grossDeferredLiability":"Gross Deferred Liability — RI-2026-802","breakageRecognizedAmount":"1047.50","netClosingLiability":"Net Closing Liability — RI-2026-802","currencyCode":"Currency Code — RI-2026-802","journalEntryId":"Journal Entry — RI-2026-802"},{"id":"00000000-0129-0008-0000-000000000003","recordCode":"RI-2026-803","title":"Customer Loyalty Referral Invite — Unit #3","name":"Customer Loyalty Referral Invite — Unit #3","modelTitle":"Referral Invite","ownerName":"Liam Chen (Systems Architect)","primaryAttrLabel":"Advocate Member","primaryAttrValue":"Advocate Member: RI-2026-803","secondaryAttrLabel":"Referral Code","secondaryAttrValue":"Customer Loyalty Tier 3","metricLabel":"Friend Email Normalized","metricValue":"94.0% (1095.00 units)","operationalSummary":"Self-referral (advocate.contactId == friendContactId or normalized email/household match) deterministical","invariantRule":"Self-referral (advocate.contactId == friendContactId or normalized email/household match) deterministically forces QUARA","crossSuiteRef":"advocateMemberId -> ComLoyaltyMember.id, qualifyingOrderId -> OpsCustomerOrder.i","updatedAt":"2026-05-12 13:15","contactPhone":"+14155550147","status":"DRAFT","moderationStage":"DRAFT","version":3,"isDeleted":false,"advocateMemberId":"Advocate Member — RI-2026-803","referralCode":"Referral Code — RI-2026-803","friendEmailNormalized":"Friend Email Normalized — RI-2026-803","friendContactId":"Friend Contact — RI-2026-803","qualifyingOrderId":"Qualifying Order — RI-2026-803","fraudSignalsJson":"Fraud Signals Json — RI-2026-803","snapshotRef":"Snapshot Ref — RI-2026-803","programId":"Program — RI-2026-803","periodEndDate":"Period End Date — RI-2026-803","unredeemedPointsTotal":"1095.00","estimatedBreakagePct":"Estimated Breakage Pct — RI-2026-803","grossDeferredLiability":"Gross Deferred Liability — RI-2026-803","breakageRecognizedAmount":"1095.00","netClosingLiability":"Net Closing Liability — RI-2026-803","currencyCode":"Currency Code — RI-2026-803","journalEntryId":"Journal Entry — RI-2026-803"},{"id":"00000000-0129-0008-0000-000000000004","recordCode":"RI-2026-804","title":"Customer Loyalty Referral Invite — Unit #4","name":"Customer Loyalty Referral Invite — Unit #4","modelTitle":"Referral Invite","ownerName":"Amira Al-Mansoor (Compliance Lead)","primaryAttrLabel":"Advocate Member","primaryAttrValue":"Advocate Member: RI-2026-804","secondaryAttrLabel":"Referral Code","secondaryAttrValue":"Customer Loyalty Tier 1","metricLabel":"Friend Email Normalized","metricValue":"95.1% (1142.50 units)","operationalSummary":"Self-referral (advocate.contactId == friendContactId or normalized email/household match) deterministical","invariantRule":"Self-referral (advocate.contactId == friendContactId or normalized email/household match) deterministically forces QUARA","crossSuiteRef":"advocateMemberId -> ComLoyaltyMember.id, qualifyingOrderId -> OpsCustomerOrder.i","updatedAt":"2026-05-13 15:15","contactPhone":"+14155550148","status":"POSTED_GL","moderationStage":"POSTED_GL","version":4,"isDeleted":false,"advocateMemberId":"Advocate Member — RI-2026-804","referralCode":"Referral Code — RI-2026-804","friendEmailNormalized":"Friend Email Normalized — RI-2026-804","friendContactId":"Friend Contact — RI-2026-804","qualifyingOrderId":"Qualifying Order — RI-2026-804","fraudSignalsJson":"Fraud Signals Json — RI-2026-804","snapshotRef":"Snapshot Ref — RI-2026-804","programId":"Program — RI-2026-804","periodEndDate":"Period End Date — RI-2026-804","unredeemedPointsTotal":"1142.50","estimatedBreakagePct":"Estimated Breakage Pct — RI-2026-804","grossDeferredLiability":"Gross Deferred Liability — RI-2026-804","breakageRecognizedAmount":"1142.50","netClosingLiability":"Net Closing Liability — RI-2026-804","currencyCode":"Currency Code — RI-2026-804","journalEntryId":"Journal Entry — RI-2026-804"},{"id":"00000000-0129-0008-0000-000000000005","recordCode":"RI-2026-805","title":"Customer Loyalty Referral Invite — Unit #5","name":"Customer Loyalty Referral Invite — Unit #5","modelTitle":"Referral Invite","ownerName":"Noah Kowalski (Specialist)","primaryAttrLabel":"Advocate Member","primaryAttrValue":"Advocate Member: RI-2026-805","secondaryAttrLabel":"Referral Code","secondaryAttrValue":"Customer Loyalty Tier 2","metricLabel":"Friend Email Normalized","metricValue":"96.2% (1190.00 units)","operationalSummary":"Self-referral (advocate.contactId == friendContactId or normalized email/household match) deterministical","invariantRule":"Self-referral (advocate.contactId == friendContactId or normalized email/household match) deterministically forces QUARA","crossSuiteRef":"advocateMemberId -> ComLoyaltyMember.id, qualifyingOrderId -> OpsCustomerOrder.i","updatedAt":"2026-05-14 17:15","contactPhone":"+14155550149","status":"DRAFT","moderationStage":"DRAFT","version":5,"isDeleted":false,"advocateMemberId":"Advocate Member — RI-2026-805","referralCode":"Referral Code — RI-2026-805","friendEmailNormalized":"Friend Email Normalized — RI-2026-805","friendContactId":"Friend Contact — RI-2026-805","qualifyingOrderId":"Qualifying Order — RI-2026-805","fraudSignalsJson":"Fraud Signals Json — RI-2026-805","snapshotRef":"Snapshot Ref — RI-2026-805","programId":"Program — RI-2026-805","periodEndDate":"Period End Date — RI-2026-805","unredeemedPointsTotal":"1190.00","estimatedBreakagePct":"Estimated Breakage Pct — RI-2026-805","grossDeferredLiability":"Gross Deferred Liability — RI-2026-805","breakageRecognizedAmount":"1190.00","netClosingLiability":"Net Closing Liability — RI-2026-805","currencyCode":"Currency Code — RI-2026-805","journalEntryId":"Journal Entry — RI-2026-805"}]};
+
+    window.loadEntitySWR = async function(entityName, onUpdate) {
+      var fallback = (window.SEED_DATA && window.SEED_DATA[entityName]) ? window.SEED_DATA[entityName].slice() : [];
+      try {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          var res = await window.rapiderApi.findSWR(entityName, {}, function(fresh) {
+            if (Array.isArray(fresh) && fresh.length > 0) {
+              onUpdate(fresh.filter(function(r) { return r && r.isDeleted !== true; }));
+            }
+          });
+          var arr = Array.isArray(res) ? res : (res && Array.isArray(res.data) ? res.data : []);
+          var clean = arr.filter(function(r) { return r && r.isDeleted !== true; });
+          onUpdate(clean.length > 0 ? clean : fallback);
+          return;
+        }
+      } catch (_) {}
+      onUpdate(fallback);
+    };
+
+
+        var items_2 = [];
+        var stages_2 = ["DRAFT","IN_REVIEW","APPROVED","ACTIVE"];
+        function renderBoard_2() {
+          var q = (document.getElementById('search_2').value || '').trim().toLowerCase();
+          var st = document.getElementById('statusFilter_2').value;
+          var bar = document.getElementById('activeFilterTagsBar');
+          var chips = [];
+          if (q) chips.push('<span class="filter-chip">Search: "' + esc(q) + '" <button type="button" onclick="document.getElementById(\'search_2\').value=\'\';renderBoard_2();">✕</button></span>');
+          if (st !== 'ALL') chips.push('<span class="filter-chip">Stage: "' + esc(st) + '" <button type="button" onclick="document.getElementById(\'statusFilter_2\').value=\'ALL\';renderBoard_2();">✕</button></span>');
+          if (chips.length > 0) {
+            bar.style.display = 'flex';
+            bar.innerHTML = '<span style="font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;">Active:</span> ' + chips.join(' ') + ' <button type="button" class="btn small" style="margin-left:auto;" onclick="document.getElementById(\'search_2\').value=\'\';document.getElementById(\'statusFilter_2\').value=\'ALL\';renderBoard_2();"><i class="fas fa-times-circle"></i> Clear all</button>';
+          } else {
+            bar.style.display = 'none';
+            bar.innerHTML = '';
+          }
+          var filtered = items_2.filter(function(r) {
+            var mQ = !q || JSON.stringify(r).toLowerCase().indexOf(q) !== -1;
+            var mSt = st === 'ALL' || r.status === st;
+            return mQ && mSt;
+          });
+          stages_2.forEach(function(colKey, cIdx) {
+            var cList = filtered.filter(function(r) { return r.status === colKey; });
+            var countEl = document.getElementById('kbCount_2_' + cIdx);
+            if (countEl) countEl.textContent = cList.length + (cList.length === 1 ? ' Record' : ' Records');
+          });
+          document.getElementById('kanbanCols_2').innerHTML = stages_2.map(function(colKey, cIdx) {
+            var colItems = filtered.filter(function(r) { return r.status === colKey; });
+            var nextStage = stages_2[(cIdx + 1) % stages_2.length];
+            var cards = colItems.map(function(r) {
+              return '<div class="kanban-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                  '<a href="#/member-detail?id=' + esc(r.id) + '" class="primary-link">' + esc(r.recordCode) + '</a>' +
+                  '<span class="badge blue">' + esc(r.metricValue) + '</span>' +
+                '</div>' +
+                '<div style="font-weight:700;margin-top:6px;">' + esc(r.title) + '</div>' +
+                '<p>' + esc(r.operationalSummary) + '</p>' +
+                '<div class="card-foot"><span>' + esc(r.ownerName) + '</span>' +
+                  '<button type="button" class="btn small" onclick="moveStage_2(\'' + esc(r.id) + '\', \'' + esc(nextStage) + '\')">&rarr; ' + esc(nextStage) + '</button>' +
+                '</div>' +
+              '</div>';
+            }).join('') || '<div style="padding:12px;text-align:center;color:var(--muted);font-size:12px;">No items in ' + esc(colKey) + '</div>';
+            return '<div class="kanban-col">' +
+              '<div class="kanban-col-head"><span>' + esc(colKey) + '</span><span class="badge">' + colItems.length + '</span></div>' +
+              cards +
+            '</div>';
+          }).join('');
+
+          document.getElementById('tableRows_2').innerHTML = filtered.map(function(r) {
+            return '<tr>' +
+              '<td><a href="#/member-detail?id=' + esc(r.id) + '" class="primary-link">' + esc(r.title) + '</a><div style="font-size:11px;color:var(--muted);">' + esc(r.recordCode) + ' &bull; ' + esc(r.ownerName) + '</div></td>' +
+              '<td><span class="badge purple">' + esc(r.secondaryAttrValue) + '</span></td>' +
+              '<td><strong>' + esc(r.metricValue) + '</strong></td>' +
+              '<td><div style="font-size:12px;">' + esc(r.operationalSummary) + '</div></td>' +
+              '<td><span class="badge green">' + esc(r.status) + '</span></td>' +
+              '<td style="white-space:nowrap;">' +
+                '<a href="#/member-detail?id=' + esc(r.id) + '" class="btn small"><i class="fas fa-edit mr-1"></i>Edit</a> ' +
+                '<button type="button" class="btn icon-only" title="Delete" aria-label="Delete" onclick="deleteItem_2(\'' + esc(r.id) + '\', \'' + esc(r.recordCode) + '\')"><i class="fas fa-trash-alt"></i></button>' +
+              '</td>' +
+            '</tr>';
+          }).join('');
+        }
+        window.moveStage_2 = function(id, nextStage) {
+          items_2 = items_2.map(function(r) { return r.id === id ? Object.assign({}, r, { status: nextStage, moderationStage: nextStage }) : r; });
+          renderBoard_2();
+          window.toast('Transitioned record to ' + nextStage, 'success');
+        };
+        window.advanceAllReady_2 = function() {
+          if (stages_2.length >= 2) {
+            var fromSt = stages_2[0];
+            var toSt = stages_2[1];
+            items_2 = items_2.map(function(r) { return r.status === fromSt ? Object.assign({}, r, { status: toSt }) : r; });
+            renderBoard_2();
+            window.toast('Advanced queued items from ' + fromSt + ' to ' + toSt, 'success');
+          }
+        };
+        window.deleteItem_2 = function(id, code) {
+          window.showConfirmModal('Remove Loyalty Tier', 'Archive ' + code + ' from VIP Tiers &amp; Perks?', async function() {
+            items_2 = items_2.filter(function(r) { return r.id !== id; });
+            renderBoard_2();
+            window.toast('Removed ' + code, 'info');
+          });
+        };
+        document.getElementById('search_2').addEventListener('input', renderBoard_2);
+        document.getElementById('statusFilter_2').addEventListener('change', renderBoard_2);
+        window.loadEntitySWR('ComLoyaltyTier', function(rows) { items_2 = rows; renderBoard_2(); });
+      
+  </script>
 </body>
 </html>
