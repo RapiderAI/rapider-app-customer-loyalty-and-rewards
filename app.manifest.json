@@ -7009,7 +7009,8 @@
       "pageTitle": "Loyalty & Retention Overview",
       "type": "AppPage",
       "displayOnMenu": true,
-      "description": "countSWR/findSWR KPI strip (Active Members, Repeat Purchase Lift %, Points Earned vs. Redeemed, Referral GMV $, Outstanding Liability $), VIP tier distribution, and quick rule launcher."
+      "description": "countSWR/findSWR KPI strip (Active Members, Repeat Purchase Lift %, Points Earned vs. Redeemed, Referral GMV $, Outstanding Liability $), VIP tier distribution, and quick rule launcher.",
+      "enabled": true
     },
     {
       "name": "Loyalty Members Directory",
@@ -7024,7 +7025,8 @@
       "pageTitle": "Loyalty Members Directory",
       "type": "AppPage",
       "displayOnMenu": true,
-      "description": "Searchable ComLoyaltyMember table (linked CrmContact name/email, <rapider-phone-input> lookup, VIP Tier pill, Available / Pending Points), #activeFilterTagsBar, goodwill adjustment drawer, clickable Member # -> member-detail."
+      "description": "Searchable ComLoyaltyMember table (linked CrmContact name/email, <rapider-phone-input> lookup, VIP Tier pill, Available / Pending Points), #activeFilterTagsBar, goodwill adjustment drawer, clickable Member # -> member-detail.",
+      "enabled": true
     },
     {
       "name": "VIP Tiers & Perks",
@@ -7039,7 +7041,8 @@
       "pageTitle": "VIP Tiers & Perks",
       "type": "AppPage",
       "displayOnMenu": true,
-      "description": "Visual ComLoyaltyTier ladder & <rapider-kanban> member-tier progression/configuration board (BRONZE, SILVER, GOLD, HIDDEN_VIP), rolling vs. calendar settings, multipliers, and grace periods."
+      "description": "Visual ComLoyaltyTier ladder & <rapider-kanban> member-tier progression/configuration board (BRONZE, SILVER, GOLD, HIDDEN_VIP), rolling vs. calendar settings, multipliers, and grace periods.",
+      "enabled": true
     },
     {
       "name": "Earning Rules & Campaigns",
@@ -7054,7 +7057,8 @@
       "pageTitle": "Earning Rules & Campaigns",
       "type": "AppPage",
       "displayOnMenu": true,
-      "description": "ComEarningRule workbench (Spend per $1, POS Bonus, Subscription Milestones, #128 Review Media Tiers, Birthday, 2x Campaigns), pending holdback days, and #activeFilterTagsBar."
+      "description": "ComEarningRule workbench (Spend per $1, POS Bonus, Subscription Milestones, #128 Review Media Tiers, Birthday, 2x Campaigns), pending holdback days, and #activeFilterTagsBar.",
+      "enabled": true
     },
     {
       "name": "Reward Offers & Checkout Slider",
@@ -7069,7 +7073,8 @@
       "pageTitle": "Reward Offers & Checkout Slider",
       "type": "AppPage",
       "displayOnMenu": true,
-      "description": "ComRewardOffer catalog (FIXED_DISCOUNT, CART_SLIDER, PERCENT_OFF, FREE_SHIPPING, FREE_VARIANT), min-cart & margin guardrails, and recent ComRewardRedemption monitor."
+      "description": "ComRewardOffer catalog (FIXED_DISCOUNT, CART_SLIDER, PERCENT_OFF, FREE_SHIPPING, FREE_VARIANT), min-cart & margin guardrails, and recent ComRewardRedemption monitor.",
+      "enabled": true
     },
     {
       "name": "Advocate Referrals & Fraud Queue",
@@ -7084,7 +7089,8 @@
       "pageTitle": "Advocate Referrals & Fraud Queue",
       "type": "AppPage",
       "displayOnMenu": true,
-      "description": "ComReferralInvite tracker (INVITED, FRIEND_ORDERED_PENDING, REWARDED, QUARANTINED_SELF_REFERRAL), conversion funnel, and household/IP fraud triage actions."
+      "description": "ComReferralInvite tracker (INVITED, FRIEND_ORDERED_PENDING, REWARDED, QUARANTINED_SELF_REFERRAL), conversion funnel, and household/IP fraud triage actions.",
+      "enabled": true
     },
     {
       "name": "Immutable Points Ledger",
@@ -7099,7 +7105,8 @@
       "pageTitle": "Immutable Points Ledger",
       "type": "AppPage",
       "displayOnMenu": true,
-      "description": "Audit-grade ComLoyaltyTransaction stream (EARN_PENDING, PROMOTE_AVAILABLE, RESERVE, REDEEM, REFUND_CLAWBACK, EXPIRE_BREAKAGE, GOODWILL), #activeFilterTagsBar, clickable Txn # -> transaction-detail."
+      "description": "Audit-grade ComLoyaltyTransaction stream (EARN_PENDING, PROMOTE_AVAILABLE, RESERVE, REDEEM, REFUND_CLAWBACK, EXPIRE_BREAKAGE, GOODWILL), #activeFilterTagsBar, clickable Txn # -> transaction-detail.",
+      "enabled": true
     },
     {
       "name": "Liability & Breakage (IFRS 15)",
@@ -7114,7 +7121,8 @@
       "pageTitle": "Liability & Breakage (IFRS 15)",
       "type": "AppPage",
       "displayOnMenu": true,
-      "description": "ComLiabilitySnapshot period ledger showing unredeemed points, SSP per point ($), estimated breakage %, net deferred liability ($), Post GL Journal action, and clickable Snapshot # -> liability-detail."
+      "description": "ComLiabilitySnapshot period ledger showing unredeemed points, SSP per point ($), estimated breakage %, net deferred liability ($), Post GL Journal action, and clickable Snapshot # -> liability-detail.",
+      "enabled": true
     },
     {
       "name": "Cohort ROI & Simulator",
@@ -7129,7 +7137,8 @@
       "pageTitle": "Cohort ROI & Simulator",
       "type": "AppPage",
       "displayOnMenu": true,
-      "description": "Member vs. non-member LTV/AOV cohort charts, near-tier-upgrade segment exporter, legacy CSV balance importer, and grounded AI loyalty economics simulator drawer."
+      "description": "Member vs. non-member LTV/AOV cohort charts, near-tier-upgrade segment exporter, legacy CSV balance importer, and grounded AI loyalty economics simulator drawer.",
+      "enabled": true
     },
     {
       "name": "Member Wallet, Tier & Pass Detail",
@@ -7144,7 +7153,8 @@
       "pageTitle": "Member Wallet, Tier & Pass Detail",
       "type": "AppPage",
       "displayOnMenu": false,
-      "description": "Complete ComLoyaltyMember 360: available/pending FIFO point lots with expiry dates, VIP tier qualification progress, POS QR pass preview, referral tree, goodwill drawer, and Back to Members."
+      "description": "Complete ComLoyaltyMember 360: available/pending FIFO point lots with expiry dates, VIP tier qualification progress, POS QR pass preview, referral tree, goodwill drawer, and Back to Members.",
+      "enabled": true
     },
     {
       "name": "Ledger Entry & Source Inspector",
@@ -7159,7 +7169,8 @@
       "pageTitle": "Ledger Entry & Source Inspector",
       "type": "AppPage",
       "displayOnMenu": false,
-      "description": "Immutable ComLoyaltyTransaction audit view linking originating OpsCustomerOrder, ComPosTransaction, ComProductReview, or ComReturnRequest plus FIFO lot consumption breakdown."
+      "description": "Immutable ComLoyaltyTransaction audit view linking originating OpsCustomerOrder, ComPosTransaction, ComProductReview, or ComReturnRequest plus FIFO lot consumption breakdown.",
+      "enabled": true
     },
     {
       "name": "IFRS 15 Liability Roll-Forward",
@@ -7174,7 +7185,8 @@
       "pageTitle": "IFRS 15 Liability Roll-Forward",
       "type": "AppPage",
       "displayOnMenu": false,
-      "description": "Period roll-forward waterfall (Opening Liability + Deferrals - Redemptions - Breakage = Closing Liability), linked FinJournalEntry, and Back to Liability."
+      "description": "Period roll-forward waterfall (Opening Liability + Deferrals - Redemptions - Breakage = Closing Liability), linked FinJournalEntry, and Back to Liability.",
+      "enabled": true
     }
   ],
   "workflows": [],
@@ -7361,5 +7373,224 @@
       "displayOnMenu": false,
       "description": "Period roll-forward waterfall (Opening Liability + Deferrals - Redemptions - Breakage = Closing Liability), linked FinJournalEntry, and Back to Liability."
     }
-  ]
+  ],
+  "developBuild": {
+    "version": "develop",
+    "buildNumber": "1796662174630",
+    "commitSha": "8d7c524100bdd00d86368e29b4a61f123daf18e0",
+    "commitMessage": "feat(design-preview): publish Stage 1 UI preview pages for live review (pre-Stage 2 QA)",
+    "commitDate": "2026-12-07T16:48:42Z",
+    "manifestSha": "6314a96cee8c0caec7192ee00a8fdeb5454d9e4a",
+    "asyncTemplatesSha": "",
+    "pageShas": {
+      "index.html": "f586113bc25eb0b6c73d7f27c516ebb9fa2772cd",
+      "pages/dashboard/dashboard.html": "b07d03c9d173be5bd04a58fe62ca64c37c69ee6b",
+      "pages/earning-rules/earning-rules.html": "a29af265c0bd13d5397f23e7f37d27cdecb28877",
+      "pages/liability-accounting/liability-accounting.html": "771412fc89e6bcba14cf95cd367752eef19aaced",
+      "pages/liability-detail/liability-detail.html": "544949d1c97ee159b7761414edc76abfeb0b308d",
+      "pages/member-detail/member-detail.html": "f029f37e5234d12140d0ede3ae6407177c2f89e5",
+      "pages/members/members.html": "b8cb030c04ddc97121dd85abb435b42dd2f9ae1b",
+      "pages/referrals/referrals.html": "c6a3c41ac7304f8423697dafc9d934b3a709ff60",
+      "pages/retention-analytics/retention-analytics.html": "8d94a5a5ce6cf5bd1bfd4e93d55bdffd50ba239c",
+      "pages/rewards/rewards.html": "e980b9c4a8324a7cc6321ed24dd7130cac36bec3",
+      "pages/tiers/tiers.html": "d3e50f1be4245325e714cbcbb92d954cc970788b",
+      "pages/transaction-detail/transaction-detail.html": "4a7ce3f5ac5c072881e7cb8bad99cd17ad2bf6df",
+      "pages/transactions/transactions.html": "d0269cc99baf0d1f951da89cd8765e470274aeb0"
+    },
+    "assetShas": {
+      ".agents/rules/app-data-models.md": "4731dc7d8a4cb908c45a1ebe971a74eb114e3297",
+      ".agents/rules/app-definition.md": "1480d6698ec378dde143554cc934cd1a96ad8c0b",
+      ".agents/rules/app-metadata.md": "d6c0d01a60ad1946daa6431ef932d3c66663f49b",
+      ".agents/rules/app-page-html.md": "f675b409e483595535a4bfb8198ad6361fc0f349",
+      ".agents/rules/app-page.md": "f876707020cc2a2a389b6b5b01e47f8b71926537",
+      ".agents/rules/app-qa-workflow.md": "a57f9576066f2381d70e4da5d9621c6b4121a4fd",
+      ".agents/rules/app-sample-data.md": "085f5ea83197197c728372a60e9d7f4b076b883f",
+      ".agents/rules/qa-passes/pass-01-routing.md": "7eab6906c9304096779528cd4cd3891421d22b45",
+      ".agents/rules/qa-passes/pass-02-swr.md": "0f3523edc2e4dbefdeed771d2b60cc68fa653793",
+      ".agents/rules/qa-passes/pass-03-data-models.md": "29cd7b5858727e442a3a76c75b9130e781550ddc",
+      ".agents/rules/qa-passes/pass-04-modals.md": "d1ddacfb8019f37fc954f7ca3fdfd3b5562abbe2",
+      ".agents/rules/qa-passes/pass-05-drawers.md": "d228c52e6ccc8aafedfd060b9813c37989d6c272",
+      ".agents/rules/qa-passes/pass-06-responsive.md": "b70f1c866bb63b999ac30d3bddec9f48e229180f",
+      ".agents/rules/qa-passes/pass-07-themes.md": "3a251a8a24596ad792d8832117109d44434c662f",
+      ".agents/rules/qa-passes/pass-08-notifications.md": "dba3b8bda7fc51962875df0cd9c4371eb44360b2",
+      ".agents/rules/qa-passes/pass-09-payloads.md": "40cc4b8c4c7d20373c977d77898ab7c5885b157a",
+      ".agents/rules/qa-passes/pass-10-components.md": "69d11aba4824432be812ec20205ec974b2456bff",
+      ".agents/rules/qa-passes/pass-11-e2e-expectations.md": "0440f4464e79438b2185c654c2a40381c1a869fc",
+      ".agents/rules/qa-passes/pass-12-asset-externalization.md": "3d3884916d6332b1e8fc75ed34dfc1c02c7fd820",
+      ".agents/rules/qa-passes/pass-13-manifest-sync.md": "368fdb29dfde4bb65ce94f0db044f3392467c7e9",
+      ".agents/rules/qa-passes/pass-14-ui-states.md": "4ee89a8287806972922acee628b08c7b6fcd2838",
+      ".agents/rules/qa-passes/pass-15-security.md": "55c8ec9444c503e2451ecf3327b496d1a188a769",
+      ".agents/rules/qa-passes/pass-16-accessibility.md": "b6e692cb5787217c84a5b75db7c27595ef31757b",
+      ".agents/rules/qa-passes/pass-17-input-formatting.md": "87102dff8a1b81022229e264827510e3903d59ee",
+      ".agents/rules/qa-passes/pass-18-kanban-list-views.md": "1b6d0ccc18c3f7fb5cf8d163a58df30abb44b010",
+      ".agents/rules/qa-passes/pass-19-ui-best-practices.md": "e1f56c6e8569bac8c2be634e48febb2ae101b9e3",
+      ".agents/rules/qa-passes/pass-20-search-filters.md": "dd9b64cf122ac5b2594bf4847e0a0848e8f3dfc3",
+      ".agents/rules/qa-passes/pass-21-collapsible-suite-sidebar.md": "c1d7bbe00b914763768854db01b1208077070cf9",
+      ".agents/rules/qa-passes/pass-22-domain-fidelity-anti-clone.md": "1b3f04326b6b29dde7bab4e99ff36bb556d107ec",
+      ".agents/rules/suite-sidebar-navigation.md": "b2b03ae4b0927dc68c7b675b0792c8e9fa98e0c8",
+      ".agents/skills/rapider-design-guided-page-evolution/SKILL.md": "ce9a619ad06ad68306ccebc9e2f7605d226eb9f5",
+      ".agents/skills/rapider-design-guided-page-evolution/references/design-token-and-component-mapping.md": "c1a9db7d2e923237aac2200f82f31fa7aa6e8667",
+      ".agents/skills/rapider-modern-saas-page-craft/SKILL.md": "51d2ab20f74fe4c76282b49672b8828bccd841e2",
+      ".cursorrules": "21b52e50933ef5f3ef85802f76bdd971a8b2e25f",
+      ".windsurfrules": "21b52e50933ef5f3ef85802f76bdd971a8b2e25f",
+      "AGENTS.md": "5afedee2ee4b500ec10aa4a07fcefdb242c7383d",
+      "README.md": "a71eb93a96f13a589b2ba05d9218db2d2eb3dcbe",
+      "agent_prompts.md": "6afa8f92079f0ba2b65b0067b76d20b7e6460275",
+      "app.build.json": "12d8054823f20e98ae577943749ffd31841da7c4",
+      "app.build.schema.json": "40e00b3bd74cd88076ce9c01f9a297720484f8cc",
+      "app.manifest.json": "6314a96cee8c0caec7192ee00a8fdeb5454d9e4a",
+      "assets/themes/rapider-design-system.css": "15b5659253050a3f26bd8c88d7c6095d98607ce9",
+      "assets/themes/rapider-tailwind-theme.css": "0a8822d897677ae06e6c8721e421d9b51ac05a41",
+      "assets/themes/theme-amber-gold.css": "b0492379a51be217da88eb734536f43a69b6b65b",
+      "assets/themes/theme-crimson-rose.css": "ec0f75893ba42c65e45e06e151560c93581f6adc",
+      "assets/themes/theme-default.css": "7133935dc6d476f2d02b40dee887d4dbe0096a39",
+      "assets/themes/theme-emerald-ledger.css": "116ce78ee1ca47803f5676c4051e07100c54b9df",
+      "assets/themes/theme-graphite-minimal.css": "505813063647fbbf21b9c046d45349e6ee30b99b",
+      "assets/themes/theme-nordic-cyan.css": "5d44b0bb1c69c77d33fc1a98adbf7d494e8b474a",
+      "assets/themes/theme-obsidian-compact.css": "eecb44185e6e651bae600bf248299b01ceca770e",
+      "assets/themes/theme-plum-berry.css": "b636487e05efebb3e68d34e336dbfb3ceffd5543",
+      "assets/themes/theme-sage-botanical.css": "ce8eee178b69c49bdb12e9e2007909d4e49bafc3",
+      "assets/themes/theme-sapphire-trust.css": "7af40925095db3efd0894638006219fc28398a87",
+      "assets/themes/theme-teal-horizon.css": "465ba6a6127f7295bbaaba0645f3e2785654a78f",
+      "assets/themes/theme-terracotta-warm.css": "aa912d34fcd6efa35f16bda47eac3c4ac6d12f86",
+      "assets/themes/themes.json": "bcf114076d3bb3bbdf67ce8ebefde15a00c1e400",
+      "data/sample-data.json": "7b277dc473339241953f3b3b48d7935cb2d69930",
+      "index.html": "f586113bc25eb0b6c73d7f27c516ebb9fa2772cd",
+      "pages/dashboard/dashboard.html": "b07d03c9d173be5bd04a58fe62ca64c37c69ee6b",
+      "pages/earning-rules/earning-rules.html": "a29af265c0bd13d5397f23e7f37d27cdecb28877",
+      "pages/liability-accounting/liability-accounting.html": "771412fc89e6bcba14cf95cd367752eef19aaced",
+      "pages/liability-detail/liability-detail.html": "544949d1c97ee159b7761414edc76abfeb0b308d",
+      "pages/member-detail/member-detail.html": "f029f37e5234d12140d0ede3ae6407177c2f89e5",
+      "pages/members/members.html": "b8cb030c04ddc97121dd85abb435b42dd2f9ae1b",
+      "pages/referrals/referrals.html": "c6a3c41ac7304f8423697dafc9d934b3a709ff60",
+      "pages/retention-analytics/retention-analytics.html": "8d94a5a5ce6cf5bd1bfd4e93d55bdffd50ba239c",
+      "pages/rewards/rewards.html": "e980b9c4a8324a7cc6321ed24dd7130cac36bec3",
+      "pages/tiers/tiers.html": "d3e50f1be4245325e714cbcbb92d954cc970788b",
+      "pages/transaction-detail/transaction-detail.html": "4a7ce3f5ac5c072881e7cb8bad99cd17ad2bf6df",
+      "pages/transactions/transactions.html": "d0269cc99baf0d1f951da89cd8765e470274aeb0",
+      "rapider-idea-request.md": "39e38b12046c4257a34f64681962aedca8f0a870",
+      "rapider-sow.md": "39e38b12046c4257a34f64681962aedca8f0a870",
+      "run-sync.sh": "d56c51f081a4bfced00a2db8801a9613fb009e24",
+      "sample-data.json": "dee36cba5af89e4fd45d20a10e4d72b8dbff169f",
+      "update-ai-rules.sh": "1b1f313eb61a7b98e29e44b59d99f00e82a33b4d"
+    },
+    "manifestUrl": "https://rapider.nyc3.cdn.digitaloceanspaces.com/app/7bbeee8a-678e-4930-8036-51f260c3a5b8/develop/manifest.json?b=1796662174630",
+    "rawManifestUrl": "https://rapider.nyc3.cdn.digitaloceanspaces.com/app/7bbeee8a-678e-4930-8036-51f260c3a5b8/develop/manifest.json",
+    "schemaBundleUrl": "https://rapider.nyc3.cdn.digitaloceanspaces.com/app/7bbeee8a-678e-4930-8036-51f260c3a5b8/develop/schema-bundle.json?b=1796662174630",
+    "updatedAt": "2026-12-07T16:49:39.980Z",
+    "pagesCount": 12
+  },
+  "githubRepo": {
+    "name": "rapider-app-customer-loyalty-and-rewards"
+  },
+  "pipeline": {
+    "currentStage": "app-metadata-completed",
+    "statusLabel": "Architecture Manifested",
+    "currentStep": 6,
+    "totalSteps": 14,
+    "progressPercent": 42,
+    "message": "Synchronized from GitHub application manifest",
+    "version": null,
+    "updatedAt": "2026-11-02T09:49:44.255Z",
+    "milestones": [
+      {
+        "key": "submitted",
+        "label": "Idea Submitted",
+        "icon": "fas fa-lightbulb",
+        "status": "completed",
+        "description": "App concept and requirements registered."
+      },
+      {
+        "key": "approved",
+        "label": "Community Approved",
+        "icon": "fas fa-check-circle",
+        "status": "completed",
+        "description": "Idea reviewed, vetted, and approved by community/admins."
+      },
+      {
+        "key": "sow_plan",
+        "label": "SOW & Implementation Plan",
+        "icon": "fas fa-file-contract",
+        "status": "completed",
+        "description": "Requirements analyzed and architecture roadmap generated."
+      },
+      {
+        "key": "sow_approved",
+        "label": "SOW Community Approval",
+        "icon": "fas fa-user-check",
+        "status": "completed",
+        "description": "Human in the loop: Scope of work and architecture roadmap approved by community."
+      },
+      {
+        "key": "queued",
+        "label": "Queued for Build",
+        "icon": "fas fa-layer-group",
+        "status": "completed",
+        "description": "Waiting in line for autonomous agent harness pipeline."
+      },
+      {
+        "key": "manifest",
+        "label": "Architecture Manifested",
+        "icon": "fas fa-cubes",
+        "status": "completed",
+        "description": "GitHub repository and application manifest scaffolded."
+      },
+      {
+        "key": "data_models",
+        "label": "Data Schemas & API Models",
+        "icon": "fas fa-database",
+        "status": "pending",
+        "description": "Data schemas, API definitions, and entity relations generated."
+      },
+      {
+        "key": "backend_api",
+        "label": "Database & API Development",
+        "icon": "fas fa-network-wired",
+        "status": "pending",
+        "description": "Isolated database, OpenAPI endpoints, and mock records implemented."
+      },
+      {
+        "key": "frontend",
+        "label": "Frontend UI Built",
+        "icon": "fas fa-paint-brush",
+        "status": "pending",
+        "description": "Responsive HTML layouts, web components, and pages constructed."
+      },
+      {
+        "key": "workflows",
+        "label": "Workflows & Functions",
+        "icon": "fas fa-diagram-project",
+        "status": "pending",
+        "description": "Rapider workflows, lambda functions, AI step functions, and pub/sub events integrated."
+      },
+      {
+        "key": "testing",
+        "label": "End-to-End Testing",
+        "icon": "fas fa-vial-circle-check",
+        "status": "pending",
+        "description": "Automated test suite, scenario runs, and smoke tests verified."
+      },
+      {
+        "key": "qa_approved",
+        "label": "Release Community Approval",
+        "icon": "fas fa-user-shield",
+        "status": "pending",
+        "description": "Human in the loop: Test results, QA verification, and pre-release build approved by community."
+      },
+      {
+        "key": "versioning",
+        "label": "Version Released",
+        "icon": "fas fa-rocket",
+        "status": "pending",
+        "description": "Immutable release version tagged with locked changelog."
+      },
+      {
+        "key": "deployment",
+        "label": "Live Cloud Deployment",
+        "icon": "fas fa-cloud-upload-alt",
+        "status": "pending",
+        "description": "Application deployed to cloud and available for workspace install."
+      }
+    ]
+  }
 }
